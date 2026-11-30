@@ -18,8 +18,6 @@ public class GameManager : MonoBehaviour
     public event Action<float> OnTimeChanged;
     public event Action OnTimeExpired;
 
-
-
     private void Awake()
     {
         if (Instance != null && Instance != this)
