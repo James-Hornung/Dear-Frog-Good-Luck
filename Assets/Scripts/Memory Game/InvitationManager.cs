@@ -126,7 +126,7 @@ public class InvitationManager : MonoBehaviour
     private Vector3 GetRandomWorldPos(float depthFromCamera)
     {
         float vx = Random.Range(0.05f, 0.95f);
-        float vy = Random.Range(0.2f, 0.95f);
+        float vy = Random.Range(0.4f, 0.95f);
         Vector3 worldPos = targetCamera.ViewportToWorldPoint(new Vector3(vx, vy, depthFromCamera));
         worldPos.z = spawnZ;
         return worldPos;
