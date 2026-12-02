@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-
+using UnityEngine.InputSystem;
 public class InvitationManager : MonoBehaviour
 {
     [Header("Invitation Spawning parameters")]
@@ -10,16 +10,16 @@ public class InvitationManager : MonoBehaviour
     [SerializeField] public int numberOfInvitations = 20;
     [SerializeField, Range(0f, 1f)] public float splitPercent = 0.5f;
     [SerializeField] public float timeToView = 10f;
+    [SerializeField] public float timeToViewTwice = 3f;
     [SerializeField] public float noSpawnRadius = 3f;
 
 
     [Header("Triggers")]
     [SerializeField] private List<NotifyManagerOnTrigger> triggers = new();
-
+    [SerializeField] private InputActionReference interactAction;
     private int correct = 0;
     private int incorrect = 0;
     private int notSorted = 0;
-
     private bool timerRunning = false;
     private float remainingTimeToView;
     private Dictionary<int, GameObject> invitationMappings = new Dictionary<int, GameObject>();
@@ -33,7 +33,11 @@ public class InvitationManager : MonoBehaviour
                 trigger.OnTriggered += HandleObjectTriggered;
             }
         }
+
+        if (interactAction != null && interactAction.action != null)
+            interactAction.action.Enable();
     }
+
 
     private void OnDisable()
     {
@@ -44,6 +48,8 @@ public class InvitationManager : MonoBehaviour
                 trigger.OnTriggered -= HandleObjectTriggered;
             }
         }
+        if (interactAction != null && interactAction.action != null)
+            interactAction.action.Disable();
     }
     void Awake()
     {
@@ -51,6 +57,7 @@ public class InvitationManager : MonoBehaviour
         {
             targetCamera = Camera.main;
         }
+        interactAction.action.Disable();
 
         remainingTimeToView = timeToView;
         int splitThreshold = Mathf.FloorToInt(splitPercent * numberOfInvitations);
@@ -152,6 +159,23 @@ public class InvitationManager : MonoBehaviour
 
     void Update()
     {
+        if (interactAction.action.WasPressedThisFrame())
+        {
+            // Update global timer multiplier here later
+            remainingTimeToView = timeToViewTwice;
+            timerRunning = true;
+
+
+            interactAction.action.Disable();
+            foreach (GameObject invitation in invitationMappings.Values)
+            {
+                invitation.GetComponent<Invitation>().toggleVisible();
+                invitation.GetComponent<DragAndDrop>().dragable = false;
+
+            }
+        }
+
+
         if (!timerRunning)
         {
             return;
@@ -167,6 +191,7 @@ public class InvitationManager : MonoBehaviour
                 invitation.GetComponent<DragAndDrop>().dragable = true;
 
             }
+            interactAction.action.Enable();
         }
     }
 

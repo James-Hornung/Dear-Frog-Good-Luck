@@ -274,6 +274,34 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "Invitation",
+            "id": "f22f9475-d5a1-402d-b416-778e8391208b",
+            "actions": [
+                {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "2b2c0dcc-4907-4f92-9813-51a209b33e4b",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "fd9c4ba9-815a-48c3-8de3-cec2bd70b43f",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": [
