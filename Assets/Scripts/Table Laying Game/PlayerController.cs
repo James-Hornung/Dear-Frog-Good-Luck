@@ -66,7 +66,7 @@ public class PlayerController : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision) {
         GameObject other = collision.gameObject;
-        if (other.tag == "Placemat" && this.currentlyHolding != null) {
+        if (other.tag == "Placemat" && !this.tryingToPlace && this.currentlyHolding != null) {
             this.tryingToPlace = true;
             other.SendMessage("placementRequest", this.currentlyHolding);
         }
