@@ -8,5 +8,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Main World.unity
     guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Scenes/Memory Game.unity
+    guid: 85346af8a74ceb54699df1e72ac2cd4a
+  - enabled: 1
+    path: Assets/Scenes/Sorting Game.unity
+    guid: d068876b7a1c30044ac29969d5b921b6
+  - enabled: 1
+    path: Assets/Scenes/TableLayingGame.unity
+    guid: 757d70b0715119044b508867d85c6079
+  - enabled: 1
+    path: Assets/Scenes/Chopping Game.unity
+    guid: 8f19e1a8bb061124fae51c3118d2a573
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: e4e4431ddeff38d4dbf1deb1836d79c4, type: 2}

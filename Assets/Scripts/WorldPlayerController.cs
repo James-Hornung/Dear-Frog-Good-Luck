@@ -1,14 +1,15 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class WorldPlayerController : MonoBehaviour
 {
     [Header("Player Movement Variables")]
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] public float moveSpeed = 5f;
+    [SerializeField] public float acceleration = 20f;
 
     [Header("Player Interaction Variables")]
     [SerializeField] private InputActionReference interactAction;
@@ -19,6 +20,13 @@ public class WorldPlayerController : MonoBehaviour
     [SerializeField] private TMP_Text interactionText;
 
     private IInteractable _currentInteractable;
+    private Rigidbody2D rb;
+    private Vector2 moveInput;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+    }
 
     private void OnEnable()
     {
@@ -40,12 +48,9 @@ public class WorldPlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (moveAction == null || moveAction.action == null)
-            return;
-
-        Vector2 moveInput = moveAction.action.ReadValue<Vector2>();
-        Vector3 step = new Vector3(moveInput.x, moveInput.y, 0f) * (moveSpeed * Time.deltaTime);
-        transform.Translate(step);
+        moveInput = (moveAction != null && moveAction.action != null)
+            ? moveAction.action.ReadValue<Vector2>()
+            : Vector2.zero;
 
         _currentInteractable = ScanForInteract();
 
@@ -60,11 +65,20 @@ public class WorldPlayerController : MonoBehaviour
                 _currentInteractable.Interact();
             }
         }
-        else
+        else if (interactionText != null)
         {
-            if (interactionText != null)
-                interactionText.text = "";
+            interactionText.text = "";
         }
+    }
+
+    private void FixedUpdate()
+    {
+        Vector2 targetVelocity = moveInput * moveSpeed;
+        rb.velocity = Vector2.MoveTowards(
+            rb.velocity,
+            targetVelocity,
+            acceleration * Time.fixedDeltaTime
+        );
     }
 
     private IInteractable ScanForInteract()
