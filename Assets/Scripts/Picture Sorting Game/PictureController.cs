@@ -14,11 +14,8 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
 
     private RectTransform rectTrans;
 
-    private bool selected;
-
     void Awake() {
         this.rectTrans = this.GetComponent<RectTransform>();
-        this.selected = false;
     }
 
     // Start is called before the first frame update
