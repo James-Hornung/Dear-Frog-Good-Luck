@@ -1,26 +1,66 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Invitation : MonoBehaviour
 {
     [SerializeField] private GameObject invitationVisual;
+    [SerializeField] private GameObject profileVisual;
+    [SerializeField] private float flipHalfDuration = 0.09f;
 
     [Header("Invitation Types")]
     [SerializeField] public bool approved = false;
+
     private bool invitationTypeVisible = true;
 
     private Renderer targetRenderer;
     private SpriteRenderer targetSpriteRenderer;
 
+    private Renderer profileRenderer;
+    private SpriteRenderer profileSpriteRenderer;
+    private Transform visualTransform;
+    private Coroutine flipRoutine;
+
+    [Header("Invitation Sprites")]
+    [SerializeField] public Sprite inviteFront;
+    [SerializeField] public Sprite inviteAccept;
+    [SerializeField] public Sprite inviteReject;
+
+    [SerializeField] public List<Sprite> invitePortraits;
+
+    private bool hasSpawned = false;
+
     void Awake()
     {
         GameObject targetObject = invitationVisual != null ? invitationVisual : gameObject;
+        GameObject profileObject = profileVisual != null ? profileVisual : gameObject;
+
+        visualTransform = targetObject.transform;
         targetRenderer = targetObject.GetComponent<Renderer>();
         targetSpriteRenderer = targetObject.GetComponent<SpriteRenderer>();
+
+        profileRenderer = profileObject.GetComponent<Renderer>();
+        profileSpriteRenderer = profileObject.GetComponent<SpriteRenderer>();
+
+        if (targetSpriteRenderer != null && inviteFront != null)
+        {
+            targetSpriteRenderer.sprite = inviteFront;
+        }
+
+        if (profileSpriteRenderer != null && invitePortraits != null && invitePortraits.Count > 0)
+        {
+            int index = Random.Range(0, invitePortraits.Count);
+            profileSpriteRenderer.sprite = invitePortraits[index];
+        }
+
+        ApplyProfileVisibility();
     }
 
-    void Start()
+    IEnumerator Start()
     {
-        ApplyColor();
+        ApplyColor(instant: true);
+        yield return null;
+        hasSpawned = true;
     }
 
     public void setType(bool type)
@@ -35,26 +75,82 @@ public class Invitation : MonoBehaviour
         ApplyColor();
     }
 
-    private void ApplyColor()
+    private void ApplyProfileVisibility()
     {
-        Color colorToApply;
+        if (profileVisual != null)
+        {
+            profileVisual.SetActive(invitationTypeVisible);
+        }
+    }
 
-        if (!invitationTypeVisible)
+    private void ApplyColor(bool instant = false)
+    {
+        if (targetSpriteRenderer == null)
+            return;
+
+        Sprite spriteToApply = !invitationTypeVisible
+            ? inviteFront
+            : (approved ? inviteAccept : inviteReject);
+
+        bool spriteChanged = spriteToApply != null && spriteToApply != targetSpriteRenderer.sprite;
+        bool visibilityChanged = profileVisual != null && profileVisual.activeSelf != invitationTypeVisible;
+
+        if (!spriteChanged && !visibilityChanged)
+            return;
+
+        if (instant || !hasSpawned || flipHalfDuration <= 0f || !isActiveAndEnabled)
         {
-            colorToApply = Color.white;
-        }
-        else
-        {
-            colorToApply = approved ? Color.green : Color.red;
+            if (spriteToApply != null)
+                targetSpriteRenderer.sprite = spriteToApply;
+
+            ApplyProfileVisibility();
+            return;
         }
 
-        if (targetSpriteRenderer != null)
+        if (flipRoutine != null)
+            StopCoroutine(flipRoutine);
+
+        flipRoutine = StartCoroutine(FlipToSprite(spriteToApply));
+    }
+
+    private IEnumerator FlipToSprite(Sprite nextSprite)
+    {
+        Vector3 scale = visualTransform.localScale;
+        float startX = scale.x;
+        float targetX = startX < 0f ? -Mathf.Abs(startX) : Mathf.Abs(startX);
+        if (Mathf.Approximately(targetX, 0f))
+            targetX = 1f;
+
+        float elapsed = 0f;
+        while (elapsed < flipHalfDuration)
         {
-            targetSpriteRenderer.color = colorToApply;
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / flipHalfDuration);
+            scale.x = Mathf.Lerp(startX, 0f, t);
+            visualTransform.localScale = scale;
+            yield return null;
         }
-        else if (targetRenderer != null)
+
+        scale.x = 0f;
+        visualTransform.localScale = scale;
+
+        if (nextSprite != null)
+            targetSpriteRenderer.sprite = nextSprite;
+
+        ApplyProfileVisibility();
+
+        elapsed = 0f;
+        while (elapsed < flipHalfDuration)
         {
-            targetRenderer.material.color = colorToApply;
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / flipHalfDuration);
+            scale.x = Mathf.Lerp(0f, targetX, t);
+            visualTransform.localScale = scale;
+            yield return null;
         }
+
+        scale.x = targetX;
+        visualTransform.localScale = scale;
+        flipRoutine = null;
     }
 }
