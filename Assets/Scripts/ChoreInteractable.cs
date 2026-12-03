@@ -9,9 +9,13 @@ public class ChoreInteractable : MonoBehaviour, IInteractable
     [SerializeField] private string _interactionText = "[E] to interact";
     [SerializeField] private string _choreSceneName = "MainWorld";
     public string InteractionText => _interactionText;
-
+    private GameManager gameManager;
+    public void Awake()
+    {
+        gameManager = FindObjectOfType<GameManager>();
+    }
     public void Interact()
     {
-        SceneManager.LoadScene(_choreSceneName);
+        gameManager.EnterChore(_choreSceneName);
     }
 }

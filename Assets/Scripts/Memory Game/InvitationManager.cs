@@ -24,6 +24,9 @@ public class InvitationManager : MonoBehaviour
     private float remainingTimeToView;
     private Dictionary<int, GameObject> invitationMappings = new Dictionary<int, GameObject>();
 
+
+    private GameManager gameManager;
+
     private void OnEnable()
     {
         foreach(var trigger in triggers)
@@ -53,6 +56,8 @@ public class InvitationManager : MonoBehaviour
     }
     void Awake()
     {
+        gameManager = FindObjectOfType<GameManager>();
+
         if (targetCamera == null)
         {
             targetCamera = Camera.main;
@@ -159,6 +164,7 @@ public class InvitationManager : MonoBehaviour
 
     void Update()
     {
+        // Debug.Log(gameManager.remainingTime);
         if (interactAction.action.WasPressedThisFrame())
         {
             // Update global timer multiplier here later

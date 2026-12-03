@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float defaultTimerSpeed = 1f;
     [SerializeField] private bool pauseWhenNotInChore = true;
     [SerializeField] private float timerSpeedMultiplier = 1f;
-    [SerializeField] string worldSceneName = "Memory Game";
+    [SerializeField] string worldSceneName = "Main World";
     public float remainingTime;
     private bool isTimerRunning = false;
 
