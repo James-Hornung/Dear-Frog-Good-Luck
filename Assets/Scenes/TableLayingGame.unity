@@ -228,7 +228,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Sprite
-      value: 
+      value:
       objectReference: {fileID: -943938421, guid: 22963e7756a2c0842b607d678a7ad05a, type: 3}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Color.b
@@ -4986,8 +4986,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6c3de2ac03c9bb64696371c7e7c3de12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   objectToDispense: 6
 --- !u!50 &469972436
 Rigidbody2D:
@@ -5133,8 +5133,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6c3de2ac03c9bb64696371c7e7c3de12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   objectToDispense: 1
 --- !u!50 &559443349
 Rigidbody2D:
@@ -5278,7 +5278,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Sprite
-      value: 
+      value:
       objectReference: {fileID: -943938421, guid: 22963e7756a2c0842b607d678a7ad05a, type: 3}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Color.b
@@ -5376,7 +5376,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Sprite
-      value: 
+      value:
       objectReference: {fileID: -943938421, guid: 22963e7756a2c0842b607d678a7ad05a, type: 3}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Color.b
@@ -5576,8 +5576,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6c3de2ac03c9bb64696371c7e7c3de12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   objectToDispense: 2
 --- !u!50 &729098986
 Rigidbody2D:
@@ -5637,7 +5637,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Sprite
-      value: 
+      value:
       objectReference: {fileID: -943938421, guid: 22963e7756a2c0842b607d678a7ad05a, type: 3}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Color.b
@@ -5751,7 +5751,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Sprite
-      value: 
+      value:
       objectReference: {fileID: -943938421, guid: 22963e7756a2c0842b607d678a7ad05a, type: 3}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Color.b
@@ -5951,8 +5951,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6c3de2ac03c9bb64696371c7e7c3de12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   objectToDispense: 0
 --- !u!50 &846264555
 Rigidbody2D:
@@ -6012,7 +6012,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Sprite
-      value: 
+      value:
       objectReference: {fileID: -943938421, guid: 22963e7756a2c0842b607d678a7ad05a, type: 3}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Color.b
@@ -6194,7 +6194,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Sprite
-      value: 
+      value:
       objectReference: {fileID: -943938421, guid: 22963e7756a2c0842b607d678a7ad05a, type: 3}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Color.b
@@ -6302,8 +6302,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4d47fd8b517a1074cab164d379418e8e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   speed: 4
   move: {fileID: 4150980760242964380, guid: c23ab8c78dc9de44f8d80af85f309cb7, type: 3}
   objectPrefabs:
@@ -6398,8 +6398,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   m_Actions: {fileID: -944628639613478452, guid: c23ab8c78dc9de44f8d80af85f309cb7, type: 3}
   m_NotificationBehavior: 0
   m_UIInputModule: {fileID: 0}
@@ -7895,6 +7895,7 @@ GameObject:
   - component: {fileID: 1118519263}
   - component: {fileID: 1118519262}
   - component: {fileID: 1118519261}
+  - component: {fileID: 1118519264}
   m_Layer: 5
   m_Name: LeaveButton
   m_TagString: Untagged
@@ -7918,11 +7919,11 @@ RectTransform:
   m_Father: {fileID: 1356077400}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -410, y: 238.3333}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 3, y: -3}
   m_SizeDelta: {x: 160, y: 30}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 1}
 --- !u!114 &1118519261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7933,8 +7934,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -7966,7 +7967,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1118519262}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1118519264}
+        m_TargetAssemblyTypeName: ExitButton, Assembly-CSharp
+        m_MethodName: exit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1118519262
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7977,8 +7990,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -8082,8 +8095,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   m_IgnoreReversedGraphics: 1
   m_BlockingObjects: 0
   m_BlockingMask:
@@ -8099,8 +8112,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   m_UiScaleMode: 0
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
@@ -9739,8 +9752,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6c3de2ac03c9bb64696371c7e7c3de12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   objectToDispense: 4
 --- !u!50 &1405676085
 Rigidbody2D:
@@ -9800,7 +9813,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Sprite
-      value: 
+      value:
       objectReference: {fileID: -943938421, guid: 22963e7756a2c0842b607d678a7ad05a, type: 3}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Color.b
@@ -9898,7 +9911,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Sprite
-      value: 
+      value:
       objectReference: {fileID: -943938421, guid: 22963e7756a2c0842b607d678a7ad05a, type: 3}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Color.b
@@ -10012,7 +10025,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Sprite
-      value: 
+      value:
       objectReference: {fileID: -943938421, guid: 22963e7756a2c0842b607d678a7ad05a, type: 3}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Color.b
@@ -10212,8 +10225,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6c3de2ac03c9bb64696371c7e7c3de12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   objectToDispense: 5
 --- !u!50 &1665059754
 Rigidbody2D:
@@ -10265,7 +10278,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Sprite
-      value: 
+      value:
       objectReference: {fileID: -943938421, guid: 22963e7756a2c0842b607d678a7ad05a, type: 3}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Color.b
@@ -10390,8 +10403,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -10505,8 +10518,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   m_SendPointerHoverToParent: 1
   m_HorizontalAxis: Horizontal
   m_VerticalAxis: Vertical
@@ -10525,8 +10538,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
@@ -10668,8 +10681,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6c3de2ac03c9bb64696371c7e7c3de12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
   objectToDispense: 3
 --- !u!50 &2062771546
 Rigidbody2D:
@@ -10875,7 +10888,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Sprite
-      value: 
+      value:
       objectReference: {fileID: -943938421, guid: 22963e7756a2c0842b607d678a7ad05a, type: 3}
     - target: {fileID: 5309347878993985625, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Color.b
