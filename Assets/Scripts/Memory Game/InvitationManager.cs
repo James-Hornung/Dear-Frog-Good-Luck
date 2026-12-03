@@ -164,13 +164,13 @@ public class InvitationManager : MonoBehaviour
 
     void Update()
     {
-        // Debug.Log(gameManager.remainingTime);
+        Debug.Log(gameManager.remainingTime);
         if (interactAction.action.WasPressedThisFrame())
         {
             // Update global timer multiplier here later
             remainingTimeToView = timeToViewTwice;
             timerRunning = true;
-
+            gameManager.SetTimerSpeed(2f);
 
             interactAction.action.Disable();
             foreach (GameObject invitation in invitationMappings.Values)
@@ -191,6 +191,7 @@ public class InvitationManager : MonoBehaviour
         {
             remainingTimeToView = 0f;
             timerRunning = false;
+            gameManager.ResetTimerSpeed();
             foreach (GameObject invitation in invitationMappings.Values)
             {
                 invitation.GetComponent<Invitation>().toggleVisible();
