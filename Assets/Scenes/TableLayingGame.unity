@@ -1441,6 +1441,7 @@ GameObject:
   - component: {fileID: 1118519263}
   - component: {fileID: 1118519262}
   - component: {fileID: 1118519261}
+  - component: {fileID: 1118519264}
   m_Layer: 5
   m_Name: LeaveButton
   m_TagString: Untagged
@@ -1512,7 +1513,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1118519262}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1118519264}
+        m_TargetAssemblyTypeName: ExitButton, Assembly-CSharp
+        m_MethodName: exit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1118519262
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1551,6 +1564,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1118519259}
   m_CullTransparentMesh: 1
+--- !u!114 &1118519264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118519259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3f90a7074afabb4493c9884983abb76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1356077396
 GameObject:
   m_ObjectHideFlags: 0
