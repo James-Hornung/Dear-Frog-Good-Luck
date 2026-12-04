@@ -4,6 +4,13 @@ using UnityEngine;
 
 public class PlacematController : MonoBehaviour
 {
+    [SerializeField] private GameObject plateSpriteMask;
+    [SerializeField] private GameObject bigForkSpriteMask;
+    [SerializeField] private GameObject bigKnifeSpriteMask;
+    [SerializeField] private GameObject smallForkSpriteMask;
+    [SerializeField] private GameObject smallKnifeSpriteMask;
+    [SerializeField] private GameObject napkinSpriteMask;
+    [SerializeField] private GameObject glassSpriteMask;
 
     private static Dictionary<Objects?, int> objectMaskLookup =  new Dictionary<Objects?, int>
     {
@@ -16,9 +23,25 @@ public class PlacematController : MonoBehaviour
         { Objects.Glass, 64 }
     };
 
+    private Dictionary<int, GameObject> spriteMaskLookup;
+
     private int state = 0;
 
     private GameObject player;
+
+    void Awake()
+    {
+        this.spriteMaskLookup = new Dictionary<int, GameObject>()
+        {
+            {PlacematController.objectMaskLookup[Objects.Plate], this.plateSpriteMask},
+            {PlacematController.objectMaskLookup[Objects.BigFork], this.bigForkSpriteMask},
+            {PlacematController.objectMaskLookup[Objects.BigKnife], this.bigKnifeSpriteMask},
+            {PlacematController.objectMaskLookup[Objects.SmallFork], this.smallForkSpriteMask},
+            {PlacematController.objectMaskLookup[Objects.SmallKnife], this.smallKnifeSpriteMask},
+            {PlacematController.objectMaskLookup[Objects.Napkin], this.napkinSpriteMask},
+            {PlacematController.objectMaskLookup[Objects.Glass], this.glassSpriteMask}
+        };
+    }
 
     // Start is called before the first frame update
     void Start()
@@ -35,14 +58,9 @@ public class PlacematController : MonoBehaviour
     private void updateSprite() {
         // this will need implementing when we have the sprites.
         // for now I change the colour through the rainbow depending on how many items have been placed
-        Color[] colors = {Color.black, Color.red, Color.yellow, Color.green, Color.cyan, Color.blue, Color.magenta, Color.white};
-        int count = 0;
-        foreach (int mask in PlacematController.objectMaskLookup.Values) {
-            if ((this.state & mask) != 0) {
-                count++;
-            }
+        foreach (int i in PlacematController.objectMaskLookup.Values) {
+            this.spriteMaskLookup[i].SetActive((this.state & i) != 0);
         }
-        this.GetComponent<SpriteRenderer>().color = colors[count];
     }
 
     public void placementRequest(Objects? objectName) {
