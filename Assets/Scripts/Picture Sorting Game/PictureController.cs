@@ -14,8 +14,18 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
 
     private RectTransform rectTrans;
 
+    private GameManager gameManager;
+
     void Awake() {
         this.rectTrans = this.GetComponent<RectTransform>();
+        this.gameManager = FindObjectOfType<GameManager>();
+
+        this.gameManager.setCorrectPicureCoords(this.gameObject.name, this.rectTrans.position);
+
+        Vector3 newPos = this.gameManager.getPictureCoords(this.gameObject.name);
+        if (newPos != new Vector3(-1, -1, -1)) {
+            this.rectTrans.position = newPos;
+        }
     }
 
     // Start is called before the first frame update
@@ -28,6 +38,11 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
     void Update()
     {
         
+    }
+
+    void OnDestroy() 
+    {
+        this.gameManager.setPictureCoords(this.gameObject.name, this.rectTrans.position);
     }
 
     public void OnClicked() {
