@@ -7,10 +7,19 @@ public class PictureShuffler : MonoBehaviour
 
     [SerializeField] private List<RectTransform> pictures;
 
+    private GameManager gameManager;
+
+    void Awake()
+    {
+        this.gameManager = FindObjectOfType<GameManager>();
+    }
+
     // Start is called before the first frame update
     void Start()
     {
-        this.shuffle();
+        if (this.gameManager.isThisChoresFirstVisit()) {
+            this.shuffle();
+        }
     }
 
     // Update is called once per frame

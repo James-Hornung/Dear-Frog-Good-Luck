@@ -1,9 +1,13 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlacematController : MonoBehaviour
 {
+    [SerializeField] private int id;
+
+    [Header("Masks")]
     [SerializeField] private GameObject plateSpriteMask;
     [SerializeField] private GameObject bigForkSpriteMask;
     [SerializeField] private GameObject bigKnifeSpriteMask;
@@ -28,9 +32,12 @@ public class PlacematController : MonoBehaviour
     private int state = 0;
 
     private GameObject player;
+    private GameManager gameManager;
 
     void Awake()
-    {
+    {        
+        this.gameManager = FindObjectOfType<GameManager>();
+
         this.spriteMaskLookup = new Dictionary<int, GameObject>()
         {
             {PlacematController.objectMaskLookup[Objects.Plate], this.plateSpriteMask},
@@ -46,6 +53,11 @@ public class PlacematController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        int savedState = this.gameManager.getPlacematState(this.id);
+        if (savedState != -1) {
+            this.state = savedState;
+            this.updateSprite();
+        }
         this.player = GameObject.Find("Player");
     }
 
@@ -53,6 +65,10 @@ public class PlacematController : MonoBehaviour
     void Update()
     {
         
+    }
+
+    void OnDestroy() {
+        this.gameManager.setPlacematState(new Vector2(this.id, this.state));
     }
 
     private void updateSprite() {
