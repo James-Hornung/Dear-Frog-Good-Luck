@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
@@ -18,6 +20,15 @@ public class GameManager : MonoBehaviour
     public event Action<float> OnTimeChanged;
     public event Action OnTimeExpired;
 
+    //mini game scores/states
+
+    private string currentScene;
+    private List<string> choresVisited;
+    
+    //memory game
+    Vector2 correctVsIncorrectInvitations;
+
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -29,6 +40,9 @@ public class GameManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
         remainingTime = startingTime;
+
+        this.choresVisited = new List<string>();
+        this.currentScene = this.worldSceneName;
     }
 
     public void Update()
@@ -49,6 +63,24 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private bool choreVisited(string choreSceneName) {
+        foreach (string chore in this.choresVisited) {
+            if (choreSceneName == chore) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // chore information methods
+
+    public void setMemoryGameScore(Vector2 correctVsIncorrect) {
+        this.correctVsIncorrectInvitations = correctVsIncorrect;
+    }
+
+    // ===== end =====
+
     public void SetTimerSpeed(float multiplier)
     {
         timerSpeedMultiplier = multiplier;
@@ -60,6 +92,7 @@ public class GameManager : MonoBehaviour
     public void EnterChore(string choreSceneName)
     {
         isTimerRunning = true;
+        this.currentScene = choreSceneName;
         SceneManager.LoadScene(choreSceneName);
     }
 
@@ -67,6 +100,10 @@ public class GameManager : MonoBehaviour
     {
         isTimerRunning = false;
         ResetTimerSpeed();
+        if (this.choreVisited(this.currentScene)) {
+            this.choresVisited.Add(this.currentScene);
+        }
+        this.currentScene = this.worldSceneName;
         SceneManager.LoadScene(worldSceneName);
     }
 }

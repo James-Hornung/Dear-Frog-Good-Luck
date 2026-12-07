@@ -118,6 +118,7 @@ public class InvitationManager : MonoBehaviour
             if (hasPosition)
             {
                 spawnedInvitation = Instantiate(invitationPrefab, chosenPos, Quaternion.identity);
+                notSorted++;
             }
 
             if (spawnedInvitation != null)
@@ -164,7 +165,11 @@ public class InvitationManager : MonoBehaviour
 
     void Update()
     {
-        Debug.Log(gameManager.remainingTime);
+        if (notSorted == 0) {
+            endChore();
+        }
+
+        //Debug.Log(gameManager.remainingTime);
         if (interactAction.action.WasPressedThisFrame())
         {
             // Update global timer multiplier here later
@@ -229,8 +234,14 @@ public class InvitationManager : MonoBehaviour
                 incorrect+=1;
             }
             invitationObject.SetActive(false);
+            notSorted--;
 
         }
-        Debug.Log($"Correct: {correct}, Incorrect: {incorrect}");
+        Debug.Log($"Correct: {correct}, Incorrect: {incorrect}, Not Sorted: {notSorted}");
+    }
+
+    void endChore() {
+        this.gameManager.SendMessage("setMemoryGameScore", new Vector2(this.correct, this.incorrect));
+        this.gameManager.ExitChoreToWorld();
     }
 }
