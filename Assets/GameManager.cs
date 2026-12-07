@@ -26,7 +26,10 @@ public class GameManager : MonoBehaviour
     private List<string> choresVisited;
     
     //memory game
-    Vector2 correctVsIncorrectInvitations;
+    private Vector2 correctVsIncorrectInvitations;
+
+    //sorting game
+    private Dictionary<int, int> placematStates;
 
 
     private void Awake()
@@ -43,6 +46,8 @@ public class GameManager : MonoBehaviour
 
         this.choresVisited = new List<string>();
         this.currentScene = this.worldSceneName;
+
+        this.placematStates = new Dictionary<int, int>();
     }
 
     public void Update()
@@ -77,6 +82,21 @@ public class GameManager : MonoBehaviour
 
     public void setMemoryGameScore(Vector2 correctVsIncorrect) {
         this.correctVsIncorrectInvitations = correctVsIncorrect;
+    }
+
+    public int getPlacematState(int placematID) {
+        if (this.placematStates.ContainsKey(placematID)) {
+            return this.placematStates[placematID];
+        } else {
+            return -1;
+        }
+    }
+
+    public void setPlacematState(Vector2 idAndState) {
+        int id = (int) idAndState.x;
+        int state = (int) idAndState.y;
+
+        this.placematStates[id] = state;
     }
 
     // ===== end =====
