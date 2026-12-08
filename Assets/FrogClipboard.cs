@@ -23,9 +23,13 @@ public class FrogClipboard : MonoBehaviour
     [SerializeField] private List<TaskItem> taskList = new List<TaskItem>();
     [SerializeField] private GameObject task;
     [SerializeField] private Transform rowContainer;
+    [SerializeField] private GameObject clipPanel;
 
+    [Header("Game Manager")]
+    [SerializeField] private GameManager gameManager;
     void Start()
     {
+
         RebuildRows();
     }
 
@@ -62,5 +66,28 @@ public class FrogClipboard : MonoBehaviour
         TaskItem updated = taskList[index];
         updated.state = newState;
         taskList[index] = updated;
+    }
+
+    public bool CanSendClipboard()
+    {
+        foreach (TaskItem item in taskList)
+        {
+            if (item.state == TaskState.None)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+    public void SendClipboardToGameManager()
+    {
+        if (!CanSendClipboard()) return;
+        gameManager.RecieveClipboardTasks(new List<TaskItem>(taskList));
+        clipPanel.SetActive(false);
+    }
+    public IEnumerator SendClipboardRoutine()
+    {
+        yield return null;
+        SendClipboardToGameManager();
     }
 }

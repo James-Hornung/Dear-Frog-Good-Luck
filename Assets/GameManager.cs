@@ -14,6 +14,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float timerSpeedMultiplier = 1f;
     [SerializeField] string worldSceneName = "Main World";
     [SerializeField] public bool frog = false;
+
+    public List<TaskItem> tasks = new List<TaskItem>();
     public float remainingTime;
     private bool isTimerRunning = false;
 
@@ -172,5 +174,11 @@ public class GameManager : MonoBehaviour
         }
         this.currentScene = this.worldSceneName;
         SceneManager.LoadScene(worldSceneName);
+    }
+
+    public void RecieveClipboardTasks(List<TaskItem> tasks)
+    {
+        this.tasks = tasks;
+        // trigger ending here.
     }
 }
