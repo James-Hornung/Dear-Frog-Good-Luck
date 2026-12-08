@@ -49,8 +49,15 @@ public class Invitation : MonoBehaviour
 
         if (profileSpriteRenderer != null && invitePortraits != null && invitePortraits.Count > 0)
         {
-            int index = Random.Range(0, invitePortraits.Count);
-            profileSpriteRenderer.sprite = invitePortraits[index];
+            for (int attempt = 0; attempt < invitePortraits.Count; attempt++)
+            {
+                Sprite chosen = invitePortraits[Random.Range(0, invitePortraits.Count)];
+                if (chosen != null)
+                {
+                    profileSpriteRenderer.sprite = chosen;
+                    break;
+                }
+            }
         }
 
         ApplyProfileVisibility();
@@ -61,6 +68,7 @@ public class Invitation : MonoBehaviour
         ApplyColor(instant: true);
         yield return null;
         hasSpawned = true;
+        ApplyProfileVisibility();
     }
 
     public void setType(bool type)
@@ -72,12 +80,13 @@ public class Invitation : MonoBehaviour
     public void toggleVisible()
     {
         invitationTypeVisible = !invitationTypeVisible;
+        ApplyProfileVisibility();
         ApplyColor();
     }
 
     private void ApplyProfileVisibility()
     {
-        if (profileVisual != null)
+        if (profileVisual != null && profileVisual != gameObject)
         {
             profileVisual.SetActive(invitationTypeVisible);
         }
@@ -93,10 +102,13 @@ public class Invitation : MonoBehaviour
             : (approved ? inviteAccept : inviteReject);
 
         bool spriteChanged = spriteToApply != null && spriteToApply != targetSpriteRenderer.sprite;
-        bool visibilityChanged = profileVisual != null && profileVisual.activeSelf != invitationTypeVisible;
+        bool visibilityChanged = profileVisual != null && profileVisual != gameObject && profileVisual.activeSelf != invitationTypeVisible;
 
         if (!spriteChanged && !visibilityChanged)
+        {
+            ApplyProfileVisibility();
             return;
+        }
 
         if (instant || !hasSpawned || flipHalfDuration <= 0f || !isActiveAndEnabled)
         {
@@ -152,5 +164,6 @@ public class Invitation : MonoBehaviour
         scale.x = targetX;
         visualTransform.localScale = scale;
         flipRoutine = null;
+        ApplyProfileVisibility();
     }
 }

@@ -21,6 +21,8 @@ public class InvitationManager : MonoBehaviour
     private int incorrect = 0;
     private int notSorted = 0;
     private bool timerRunning = false;
+    private bool initialViewActive = false;
+    private bool isFlippedToHidden = false;
     private float remainingTimeToView;
     private Dictionary<int, GameObject> invitationMappings = new Dictionary<int, GameObject>();
 
@@ -148,6 +150,9 @@ public class InvitationManager : MonoBehaviour
     void Start()
     {
         timerRunning = true;
+        initialViewActive = true;
+        isFlippedToHidden = false;
+        gameManager.SetTimerSpeed(2f);
 
         foreach (var pair in invitationMappings)
         {
@@ -157,6 +162,12 @@ public class InvitationManager : MonoBehaviour
                 if (invitationComponent != null)
                 {
                     invitationComponent.enabled = true;
+                }
+
+                DragAndDrop dragComponent = pair.Value.GetComponent<DragAndDrop>();
+                if (dragComponent != null)
+                {
+                    dragComponent.dragable = false;
                 }
             }
         }
@@ -172,16 +183,24 @@ public class InvitationManager : MonoBehaviour
         //Debug.Log(gameManager.remainingTime);
         if (interactAction.action.WasPressedThisFrame())
         {
-            // Update global timer multiplier here later
+            initialViewActive = false;
+            isFlippedToHidden = !isFlippedToHidden;
             remainingTimeToView = timeToViewTwice;
             timerRunning = true;
-            gameManager.SetTimerSpeed(2f);
 
-            interactAction.action.Disable();
+            if (isFlippedToHidden)
+            {
+                gameManager.ResetTimerSpeed();
+            }
+            else
+            {
+                gameManager.SetTimerSpeed(4f);
+            }
+
             foreach (GameObject invitation in invitationMappings.Values)
             {
                 invitation.GetComponent<Invitation>().toggleVisible();
-                invitation.GetComponent<DragAndDrop>().dragable = false;
+                invitation.GetComponent<DragAndDrop>().dragable = isFlippedToHidden;
 
             }
         }
@@ -196,14 +215,19 @@ public class InvitationManager : MonoBehaviour
         {
             remainingTimeToView = 0f;
             timerRunning = false;
-            gameManager.ResetTimerSpeed();
-            foreach (GameObject invitation in invitationMappings.Values)
-            {
-                invitation.GetComponent<Invitation>().toggleVisible();
-                invitation.GetComponent<DragAndDrop>().dragable = true;
 
+            if (initialViewActive)
+            {
+                initialViewActive = false;
+                isFlippedToHidden = true;
+                gameManager.ResetTimerSpeed();
+                foreach (GameObject invitation in invitationMappings.Values)
+                {
+                    invitation.GetComponent<Invitation>().toggleVisible();
+                    invitation.GetComponent<DragAndDrop>().dragable = true;
+
+                }
             }
-            interactAction.action.Enable();
         }
     }
 
