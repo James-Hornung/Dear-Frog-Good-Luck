@@ -27,6 +27,18 @@ public class ChoppedPieceController : MonoBehaviour
         }
     }
 
+    public void setScale(Vector3 scale) {
+        this.GetComponent<RectTransform>().localScale = scale;
+    }
+
+    public void setSprite(Sprite sprite) {
+        this.GetComponent<SpriteRenderer>().sprite = sprite;
+    }
+
+    public void setColor(Color color) { // might be temporary until vegetable sprites are made
+        this.GetComponent<SpriteRenderer>().color = color;
+    }
+
     public void positionMaskandFall(Vector2 cuts) {
         float cutStart = cuts.x;
         float cutEnd = cuts.y;

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 460961911043094887}
   - component: {fileID: 2754333334052792606}
   m_Layer: 0
-  m_Name: CarrotPiece
+  m_Name: Piece
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

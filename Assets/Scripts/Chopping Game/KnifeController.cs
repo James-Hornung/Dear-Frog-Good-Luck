@@ -5,10 +5,19 @@ using UnityEngine.InputSystem;
 
 public class KnifeController : MonoBehaviour
 {
-    [SerializeField] private GameObject carrot;
+    [SerializeField] private List<GameObject> vegetables;
 
-    private const float maxX = 1.74f; // maximum world space coordinates that I want the line to go to (end of carrot)
-    private const float minX = -3.45f; // front of carrot
+    private GameObject currentVegetable;
+    private int vegetableIndex;
+
+    private const float maxX = 1.74f; // maximum world space coordinates that I want the line to go to (end of vegetable)
+    private const float minX = -3.45f; // front of vegetable;
+    private const float endOfVegetableMargin = 0.07f;
+
+    private const float cutCooldown = 1;
+
+    private float finalCutTime;
+
 
     private Transform myTransform; 
 
@@ -18,7 +27,11 @@ public class KnifeController : MonoBehaviour
     void Start()
     {
         this.myTransform = this.GetComponent<Transform>();
+        this.vegetableIndex = 0;
+        this.currentVegetable = this.vegetables[this.vegetableIndex];
+        this.currentVegetable.SetActive(true);
         this.lastCutX = KnifeController.minX;
+        this.finalCutTime = Time.time - KnifeController.cutCooldown;
     }
 
     // Update is called once per frame
@@ -26,12 +39,16 @@ public class KnifeController : MonoBehaviour
     {
         this.updatePosition();
 
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) {
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && Time.time > this.finalCutTime + KnifeController.cutCooldown) {
             Vector2 clickPosition = this.GetMouseWorldPosition();
             if (this.lastCutX < clickPosition.x && clickPosition.x <= KnifeController.maxX) {
                 float cutPos = Mathf.InverseLerp(KnifeController.minX, KnifeController.maxX, clickPosition.x);
-                this.carrot.SendMessage("cutAt", cutPos);
+                this.currentVegetable.SendMessage("cutAt", cutPos);
                 this.lastCutX = clickPosition.x;
+
+                if (KnifeController.maxX - this.lastCutX < KnifeController.endOfVegetableMargin) {
+                    this.nextVegetable();
+                }
             }
         }
     }
@@ -49,5 +66,17 @@ public class KnifeController : MonoBehaviour
         float depth = 0f - cam.transform.position.z;
 
         return cam.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, depth));
+    }
+
+    private void nextVegetable() {
+        this.currentVegetable.SetActive(false);
+        if (++this.vegetableIndex < this.vegetables.Count) {
+            this.currentVegetable = this.vegetables[this.vegetableIndex];
+            this.currentVegetable.SetActive(true);
+            this.lastCutX = KnifeController.minX;
+            this.finalCutTime = Time.time;
+        } else {
+            // leave minigame
+        }
     }
 }
