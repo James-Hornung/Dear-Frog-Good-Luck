@@ -35,7 +35,8 @@ public class GameManager : MonoBehaviour
     private Dictionary<string, Vector3> pictureCoords;
     private Dictionary<string, Vector3> correctCoords; // Gets set during the first awake of the sorting game. Score is calculated by comparing with the coordinates of the pictureCoords dict, disgusting I know
 
-
+    //chopping game
+    private int chops;
 
     private void Awake()
     {
@@ -56,10 +57,13 @@ public class GameManager : MonoBehaviour
 
         this.pictureCoords = new Dictionary<string, Vector3>();
         this.correctCoords = new Dictionary<string, Vector3>();
+
+        this.chops = 0;
     }
 
     public void Update()
     {
+        Debug.Log(this.chops);
         if (!isTimerRunning || remainingTime <= 0f)
         {
             return;
@@ -142,6 +146,12 @@ public class GameManager : MonoBehaviour
         }
 
         return score;
+    }
+    
+    //chopping game
+
+    public void logChops(int _chops) {
+        this.chops += _chops;
     }
 
     // ===== end =====

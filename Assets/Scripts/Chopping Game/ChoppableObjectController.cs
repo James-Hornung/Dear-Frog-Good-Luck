@@ -15,11 +15,15 @@ public class ChoppableObjectController : MonoBehaviour
     [SerializeField] private GameObject piecePrefab;
     [SerializeField] private GameObject nextVegetable;
 
+    private GameManager gameManager;
+
     private List<float> cuts;
 
     // Start is called before the first frame update
     void Start()
     {
+        this.gameManager = FindObjectOfType<GameManager>();
+
         this.cuts = new List<float>();
         this.cuts.Add(this.minX);
     }
@@ -28,6 +32,10 @@ public class ChoppableObjectController : MonoBehaviour
     void Update()
     {
         
+    }
+    
+    void OnDestroy() {
+        this.gameManager.logChops(this.cuts.Count - 1);
     }
 
     private void spawnCutPiece() {
