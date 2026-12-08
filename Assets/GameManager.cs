@@ -76,7 +76,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private bool choreVisited(string choreSceneName) {
+    public bool choreVisited(string choreSceneName) {
         foreach (string chore in this.choresVisited) {
             if (choreSceneName == chore) {
                 return true;

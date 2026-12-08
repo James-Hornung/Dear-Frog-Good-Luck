@@ -57,7 +57,7 @@ public class WorldPlayerController : MonoBehaviour
         if (_currentInteractable != null)
         {
             if (interactionText != null)
-                interactionText.text = _currentInteractable.InteractionText;
+                interactionText.text = _currentInteractable.getInteractionText();
 
             if (interactAction != null && interactAction.action != null &&
                 interactAction.action.WasPressedThisFrame())
