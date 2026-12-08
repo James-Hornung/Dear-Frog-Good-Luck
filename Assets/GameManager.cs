@@ -14,7 +14,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float timerSpeedMultiplier = 1f;
     [SerializeField] string worldSceneName = "Main World";
     [SerializeField] public bool frog = false;
-
+    [SerializeField] private GameObject clipboardPanel;
     public List<TaskItem> tasks = new List<TaskItem>();
     public float remainingTime;
     private bool isTimerRunning = false;
@@ -63,6 +63,8 @@ public class GameManager : MonoBehaviour
         this.correctCoords = new Dictionary<string, Vector3>();
 
         this.chops = 0;
+
+        if (!frog) clipboardPanel.SetActive(false);
     }
 
     public void Update()
@@ -151,7 +153,7 @@ public class GameManager : MonoBehaviour
 
         return score;
     }
-    
+
     //chopping game
 
     public void logChops(int _chops) {
@@ -166,7 +168,7 @@ public class GameManager : MonoBehaviour
     }
     public void ResetTimerSpeed()
     {
-        timerSpeedMultiplier = 1f;
+        timerSpeedMultiplier = defaultTimerSpeed;
     }
     public void EnterChore(string choreSceneName)
     {
