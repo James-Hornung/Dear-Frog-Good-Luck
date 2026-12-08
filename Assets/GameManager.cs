@@ -13,8 +13,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private bool pauseWhenNotInChore = true;
     [SerializeField] private float timerSpeedMultiplier = 1f;
     [SerializeField] string worldSceneName = "Main World";
+    [SerializeField] public bool frog = false;
     public float remainingTime;
     private bool isTimerRunning = false;
+
 
     // UI hooks
     public event Action<float> OnTimeChanged;
@@ -24,7 +26,7 @@ public class GameManager : MonoBehaviour
 
     private string currentScene;
     private List<string> choresVisited;
-    
+
     //memory game
     private Vector2 correctVsIncorrectInvitations;
 
@@ -96,7 +98,7 @@ public class GameManager : MonoBehaviour
     public void setMemoryGameScore(Vector2 correctVsIncorrect) {
         this.correctVsIncorrectInvitations = correctVsIncorrect;
     }
-    
+
     //tablelaying game
     public int getPlacematState(int placematID) {
         if (this.placematStates.ContainsKey(placematID)) {
