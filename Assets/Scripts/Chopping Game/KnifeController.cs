@@ -76,7 +76,8 @@ public class KnifeController : MonoBehaviour
             this.lastCutX = KnifeController.minX;
             this.finalCutTime = Time.time;
         } else {
-            // leave minigame
+            GameManager gameManager = FindObjectOfType<GameManager>();
+            gameManager.ExitChoreToWorld();
         }
     }
 }
