@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class PictureShuffler : MonoBehaviour
 {
-
+    [SerializeField] private GameObject tutorialDialogue;
     [SerializeField] private List<RectTransform> pictures;
 
     private GameManager gameManager;
@@ -19,6 +19,7 @@ public class PictureShuffler : MonoBehaviour
     {
         if (this.gameManager.isThisChoresFirstVisit()) {
             this.shuffle();
+            //this.tutorialDialogue.SendMessage("go");
         }
     }
 

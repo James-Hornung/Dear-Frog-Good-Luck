@@ -69,7 +69,6 @@ public class GameManager : MonoBehaviour
 
     public void Update()
     {
-        // Debug.Log(this.chops);
         if (!isTimerRunning || remainingTime <= 0f)
         {
             return;
@@ -145,7 +144,6 @@ public class GameManager : MonoBehaviour
     private int calculatePictureSortingScore() {
         int score = 0;
         foreach (string pictureName in this.pictureCoords.Keys) {
-            Debug.Log(pictureName);
             if (this.pictureCoords[pictureName] == this.correctCoords[pictureName]) {
                 score++;
             }

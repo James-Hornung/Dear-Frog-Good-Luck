@@ -3980,8 +3980,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09be1921b7709a7479737024082e9550, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  progressSlider: {fileID: 1501405892}
-  totalDuration: 180
 --- !u!1 &1507919204
 GameObject:
   m_ObjectHideFlags: 0

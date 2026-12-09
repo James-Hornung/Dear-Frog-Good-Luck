@@ -1753,8 +1753,8 @@ RectTransform:
   - {fileID: 606979476}
   - {fileID: 1548621002}
   - {fileID: 328681692}
-  - {fileID: 1225331874}
   - {fileID: 1446727543}
+  - {fileID: 1225331874}
   m_Father: {fileID: 0}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1775,6 +1775,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e2cafd9b3008784fa246a75a63ff301, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tutorialDialogue: {fileID: 0}
   pictures:
   - {fileID: 777181619}
   - {fileID: 1981416233}
@@ -2824,7 +2825,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2600407180237808232, guid: 575819e5aee41d440bbaf5a099307daa, type: 3}
       propertyPath: m_RootOrder
-      value: 11
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 2600407180237808232, guid: 575819e5aee41d440bbaf5a099307daa, type: 3}
       propertyPath: m_AnchorMax.x
@@ -2849,6 +2850,14 @@ PrefabInstance:
     - target: {fileID: 2600407180237808232, guid: 575819e5aee41d440bbaf5a099307daa, type: 3}
       propertyPath: m_SizeDelta.y
       value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 2600407180237808232, guid: 575819e5aee41d440bbaf5a099307daa, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2600407180237808232, guid: 575819e5aee41d440bbaf5a099307daa, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2600407180237808232, guid: 575819e5aee41d440bbaf5a099307daa, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2880,11 +2889,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2600407180237808232, guid: 575819e5aee41d440bbaf5a099307daa, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 3
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2600407180237808232, guid: 575819e5aee41d440bbaf5a099307daa, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -3
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: 2600407180237808232, guid: 575819e5aee41d440bbaf5a099307daa, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3093,7 +3102,7 @@ RectTransform:
   - {fileID: 1061459600}
   - {fileID: 837894545}
   m_Father: {fileID: 807120924}
-  m_RootOrder: 12
+  m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}

@@ -30,11 +30,11 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
 
         this.normalScale = this.rectTrans.localScale;
 
-        this.gameManager.setCorrectPicureCoords(this.gameObject.name, this.rectTrans.position);
+        this.gameManager.setCorrectPicureCoords(this.gameObject.name, this.rectTrans.anchoredPosition);
 
         Vector3 newPos = this.gameManager.getPictureCoords(this.gameObject.name);
         if (newPos != new Vector3(-1, -1, -1)) {
-            this.rectTrans.position = newPos;
+            this.rectTrans.anchoredPosition = newPos;
         }
     }
 
@@ -52,7 +52,7 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
 
     void OnDestroy()
     {
-        this.gameManager.setPictureCoords(this.gameObject.name, this.rectTrans.position);
+        this.gameManager.setPictureCoords(this.gameObject.name, this.rectTrans.anchoredPosition);
     }
 
     public void OnClicked() {
