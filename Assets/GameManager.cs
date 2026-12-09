@@ -68,8 +68,6 @@ public class GameManager : MonoBehaviour
 
         this.choppingScoreSum = 0;
         this.vegetableCount = 0;
-
-        if (!frog) clipboardPanel.SetActive(false);
     }
 
     public void Update()
@@ -240,5 +238,9 @@ public class GameManager : MonoBehaviour
     {
         this.tasks = tasks;
         // trigger ending here.
+    }
+
+    public bool isFrog() {
+        return frog;
     }
 }
