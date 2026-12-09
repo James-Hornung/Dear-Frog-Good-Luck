@@ -43,7 +43,7 @@ public class ChoppableObjectController : MonoBehaviour
         piece.position = Vector3.zero;
         int cutCount = this.cuts.Count;
         Vector2 cuts = new Vector2(this.cuts[cutCount - 2], this.cuts[cutCount - 1]);
-        piece.SendMessage("setScale", this.rectTrans.localScale);
+        piece.SendMessage("setTransformValues", this.rectTrans);
         piece.SendMessage("setSprite", this.spriteRenderer.sprite);
         piece.SendMessage("setColor", this.spriteRenderer.color); // might be temporary until vegetable sprites are made
         piece.SendMessage("positionMaskandFall", cuts);
@@ -52,7 +52,7 @@ public class ChoppableObjectController : MonoBehaviour
     public void cutAt(float percentageAcross) {
         float localCutPos = Mathf.Lerp(this.minX, this.maxX, percentageAcross);
         float diff = this.cuts[this.cuts.Count - 1] - localCutPos;
-        this.maskTransform.localPosition -= new Vector3(0f, diff, 0f);
+        this.maskTransform.localPosition -= new Vector3(diff, 0f, 0f);
         this.cuts.Add(localCutPos);
         this.spawnCutPiece();
     }
