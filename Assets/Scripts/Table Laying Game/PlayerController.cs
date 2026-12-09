@@ -72,9 +72,11 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        this.rBody.MovePosition(this.rBody.position + this.direction * this.speed * Time.fixedDeltaTime);
-        if (this.direction.magnitude != 0) {
-            this.rBody.SetRotation(Mathf.Atan2(this.direction.y, this.direction.x) * Mathf.Rad2Deg - 90f);
+        if (this.tutorialDialogueDone) {
+            this.rBody.MovePosition(this.rBody.position + this.direction * this.speed * Time.fixedDeltaTime);
+            if (this.direction.magnitude != 0) {
+                this.rBody.SetRotation(Mathf.Atan2(this.direction.y, this.direction.x) * Mathf.Rad2Deg - 90f);
+            }
         }
     }
 
