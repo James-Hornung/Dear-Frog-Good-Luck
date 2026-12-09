@@ -67,7 +67,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1756081433, guid: be52afcdbc6a04040a5bde1601ebcf4e, type: 3}
+  m_Sprite: {fileID: -2112838569, guid: be52afcdbc6a04040a5bde1601ebcf4e, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -429,7 +429,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5846793296328336900}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68a2a81df4429c643bc03c8d101d11e6, type: 3}
+  m_Script: {fileID: 11500000, guid: d82f4c1cf41da4846aadabac3729a57d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   stateButton: {fileID: 4432085359948556302}
