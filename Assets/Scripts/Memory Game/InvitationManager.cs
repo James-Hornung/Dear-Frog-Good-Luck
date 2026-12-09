@@ -17,9 +17,14 @@ public class InvitationManager : MonoBehaviour
     [Header("Triggers")]
     [SerializeField] private List<NotifyManagerOnTrigger> triggers = new();
     [SerializeField] private InputActionReference interactAction;
+
+    [Header("Dialogue")]
+    [SerializeField] private GameObject finalTutorialDialogue; // becomes null when dialogue is done
+
     private int correct = 0;
     private int incorrect = 0;
     private int notSorted = 0;
+    private bool gameStarted = false;
     private bool timerRunning = false;
     private bool initialViewActive = false;
     private bool isFlippedToHidden = false;
@@ -147,7 +152,7 @@ public class InvitationManager : MonoBehaviour
         return worldPos;
     }
 
-    void Start()
+    private void startGame()
     {
         timerRunning = true;
         initialViewActive = true;
@@ -176,6 +181,11 @@ public class InvitationManager : MonoBehaviour
 
     void Update()
     {
+        if (!gameStarted && finalTutorialDialogue == null) {
+            gameStarted = true;
+            startGame();
+        }
+
         if (notSorted == 0) {
             endChore();
         }

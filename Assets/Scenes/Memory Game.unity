@@ -176,8 +176,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09be1921b7709a7479737024082e9550, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  progressSlider: {fileID: 80378984}
-  totalDuration: 180
 --- !u!114 &80378984
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -829,6 +827,7 @@ MonoBehaviour:
   - {fileID: 124599411}
   - {fileID: 2115790221}
   interactAction: {fileID: -8784922963828510060, guid: c23ab8c78dc9de44f8d80af85f309cb7, type: 3}
+  finalTutorialDialogue: {fileID: 1795954638}
 --- !u!4 &1017249744
 Transform:
   m_ObjectHideFlags: 0
