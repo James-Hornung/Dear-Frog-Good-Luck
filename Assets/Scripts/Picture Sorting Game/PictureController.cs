@@ -8,17 +8,27 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
 {
 
     [SerializeField] private GameObject text;
+    [SerializeField] private Sprite front;
+    [SerializeField] private Sprite back;
 
     private static PictureController firstSelected;
     private static PictureController currentlyShowingText;
 
+    private Vector3 selectedScale = new Vector3(3f, 3f, 3f);
+    private Vector3 normalScale;
+
     private RectTransform rectTrans;
+    private Image image;
 
     private GameManager gameManager;
 
     void Awake() {
         this.rectTrans = this.GetComponent<RectTransform>();
+        this.image = this.GetComponent<Image>();
+
         this.gameManager = FindObjectOfType<GameManager>();
+
+        this.normalScale = this.rectTrans.localScale;
 
         this.gameManager.setCorrectPicureCoords(this.gameObject.name, this.rectTrans.position);
 
@@ -31,7 +41,7 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
     // Start is called before the first frame update
     void Start()
     {
-        this.text.SetActive(false);
+        this.showFront();
     }
 
     // Update is called once per frame
@@ -48,13 +58,13 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
     public void OnClicked() {
         if (firstSelected == null) {
             firstSelected = this;
-            this.GetComponent<Image>().color = Color.red; // TODO: Replace with a border or something
+            this.rectTrans.localScale = this.selectedScale;
             return;
         }
 
         PictureController first = firstSelected;
         firstSelected = null;
-        first.GetComponent<Image>().color = Color.white; // border here too
+        first.rectTrans.localScale = first.normalScale;
 
         if (first == this) return; // Same button clicked -> cancel selection
 
@@ -69,10 +79,24 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
         if (eventData.button == PointerEventData.InputButton.Right)
         {
             if (currentlyShowingText != null) {
-                currentlyShowingText.text.SetActive(false);
+                currentlyShowingText.showFront();
             }
-            currentlyShowingText = this;
-            currentlyShowingText.text.SetActive(true);
+            if (currentlyShowingText != this) {
+                currentlyShowingText = this;
+                currentlyShowingText.showBack();
+            } else {
+                currentlyShowingText = null;
+            }
         }
+    }
+
+    public void showFront() {
+        this.text.SetActive(false);
+        this.image.sprite = this.front;
+    }
+
+    public void showBack() {
+        this.text.SetActive(true);
+        this.image.sprite = this.back;
     }
 }
