@@ -3,12 +3,30 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
-public class WorldPlayerController : MonoBehaviour
+public class EndingMaker : MonoBehaviour
 {
-
-    public int DecideEnding(List<int> choreScore)
+    private float hawkHappiness = 50; // between 0 and 100
+    public int DecideEnding(Dictionary<string, int> choreScore, List<TaskItem> tasks )
     {
-        return 1;
+        int rawTableScore = choreScore.Get("tableLaying");
+        int rawInviteScore = choreScore.Get("inviteSorting");
+        int rawPortraitScore = choreScore.Get("portraitPuzzle");
+        int rawChoppingScore = choreScore.Get("choppingGame");
+
+
+        // Calculate Table Laying
+
+        // Calculate Invitations
+
+        // Calculate Portraits
+
+        // Calculate Chopping
+
+        //Take hawkHappiness and special cons:
+
+        switch (choreScore, hawkHappiness)
+        {
+        }
     }
 
 }
