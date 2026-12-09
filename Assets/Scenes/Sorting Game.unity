@@ -1776,6 +1776,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   tutorialDialogue: {fileID: 1206020851}
+  finalTutorialDialogue: {fileID: 1214882176}
   pictures:
   - {fileID: 777181619}
   - {fileID: 1981416233}

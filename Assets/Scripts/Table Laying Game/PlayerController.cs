@@ -15,6 +15,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float speed = 4f;
     [SerializeField] private InputActionReference move;
     [SerializeField] private GameObject tutorialDialogue;
+    [SerializeField] private GameObject finalTutorialDialogue;
     [SerializeField] private List<PrefabNamePair> objectPrefabs;
     private Dictionary<Objects, GameObject> objectPrefabsDict;
 
@@ -32,11 +33,14 @@ public class PlayerController : MonoBehaviour
 
     private static float objectOffset = 0.75f;
 
+    private bool tutorialDialogueDone;
+
     void Awake() {
         this.gameManager = FindObjectOfType<GameManager>();
 
         this.rBody = this.GetComponent<Rigidbody2D>();
-        //this.interact = InputSystem.actions.FindAction("TableLaying/Interact", thowIfNotFound: true);
+
+        this.tutorialDialogueDone = false;
 
         this.objectPrefabsDict = new Dictionary<Objects, GameObject>();
         foreach (PrefabNamePair namePrehabPair in this.objectPrefabs)
@@ -60,9 +64,10 @@ public class PlayerController : MonoBehaviour
     {
         this.direction = move.action.ReadValue<Vector2>();
 
-        //if (interact.WasPressedThisFrame()) {
-            // interact
-        //}
+        if (!this.tutorialDialogueDone && this.finalTutorialDialogue == null) {
+            this.tutorialDialogueDone = true;
+            this.gameManager.startHawkTimer();
+        }
     }
 
     void FixedUpdate()

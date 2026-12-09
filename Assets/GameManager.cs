@@ -211,10 +211,17 @@ public class GameManager : MonoBehaviour
     {
         timerSpeedMultiplier = defaultTimerSpeed;
     }
+
+    public void startHawkTimer() {
+        isTimerRunning = true;
+    }
+
     public void EnterChore(string choreSceneName)
     {
-        isTimerRunning = true;
         this.currentScene = choreSceneName;
+        if (!this.isThisChoresFirstVisit()) {
+            this.startHawkTimer();
+        }
         SceneManager.LoadScene(choreSceneName);
     }
 

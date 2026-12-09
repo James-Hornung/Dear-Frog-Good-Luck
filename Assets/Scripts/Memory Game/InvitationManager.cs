@@ -154,6 +154,8 @@ public class InvitationManager : MonoBehaviour
 
     private void startGame()
     {
+        this.gameManager.startHawkTimer();
+        
         timerRunning = true;
         initialViewActive = true;
         isFlippedToHidden = false;

@@ -6745,6 +6745,7 @@ MonoBehaviour:
   speed: 4
   move: {fileID: 4150980760242964380, guid: c23ab8c78dc9de44f8d80af85f309cb7, type: 3}
   tutorialDialogue: {fileID: 272738962}
+  finalTutorialDialogue: {fileID: 1176727945}
   objectPrefabs:
   - name: 0
     prefab: {fileID: 8111547633843496541, guid: 53226fc3da99d5e49b3b0ffa3b3cbddb, type: 3}

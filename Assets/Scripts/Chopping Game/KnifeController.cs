@@ -24,12 +24,17 @@ public class KnifeController : MonoBehaviour
 
     private float finalCutTime;
 
-    private Transform myTransform; 
+    private GameManager gameManager;
+
+    private Transform myTransform;
 
     private float lastCutX;
 
+    private bool tutorialDialogueDone = false;
+
     void Awake()
     {
+        this.gameManager = FindObjectOfType<GameManager>();
         this.myTransform = this.GetComponent<Transform>();
     }
 
@@ -50,9 +55,14 @@ public class KnifeController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!this.tutorialDialogueDone && this.finalTutorialDialogue == null) {
+            this.tutorialDialogueDone = true;
+            this.gameManager.startHawkTimer();
+        }
+
         this.updatePosition();
 
-        if (this.finalTutorialDialogue == null && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && Time.time > this.finalCutTime + KnifeController.cutCooldown) {
+        if (this.tutorialDialogueDone && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && Time.time > this.finalCutTime + KnifeController.cutCooldown) {
             Vector2 clickPosition = this.GetMouseWorldPosition();
             if (this.lastCutX < clickPosition.x && clickPosition.x <= this.currentMaxX) {
                 float cutPos = Mathf.InverseLerp(this.currentMinX, this.currentMaxX, clickPosition.x);
