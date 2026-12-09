@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 
 public class KnifeController : MonoBehaviour
 {
+    [SerializeField] private GameObject tutorialDialogue;
+    [SerializeField] private GameObject finalTutorialDialogue; // will become null when dialogue is done
     [SerializeField] private List<GameObject> vegetables;
 
     private GameObject currentVegetable;
@@ -22,15 +24,18 @@ public class KnifeController : MonoBehaviour
 
     private float finalCutTime;
 
-
     private Transform myTransform; 
 
     private float lastCutX;
 
+    void Awake()
+    {
+        this.myTransform = this.GetComponent<Transform>();
+    }
+
     // Start is called before the first frame update
     void Start()
     {
-        this.myTransform = this.GetComponent<Transform>();
         this.vegetableIndex = 0;
         this.currentVegetable = this.vegetables[this.vegetableIndex];
         this.currentVegetable.SetActive(true);
@@ -47,7 +52,7 @@ public class KnifeController : MonoBehaviour
     {
         this.updatePosition();
 
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && Time.time > this.finalCutTime + KnifeController.cutCooldown) {
+        if (this.finalTutorialDialogue == null && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && Time.time > this.finalCutTime + KnifeController.cutCooldown) {
             Vector2 clickPosition = this.GetMouseWorldPosition();
             if (this.lastCutX < clickPosition.x && clickPosition.x <= this.currentMaxX) {
                 float cutPos = Mathf.InverseLerp(this.currentMinX, this.currentMaxX, clickPosition.x);
