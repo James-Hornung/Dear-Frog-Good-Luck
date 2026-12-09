@@ -95,7 +95,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2265362221465985859
 RectTransform:
   m_ObjectHideFlags: 0
@@ -127,7 +127,7 @@ Canvas:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2265362221465985864}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_RenderMode: 0
   m_Camera: {fileID: 0}
@@ -196,6 +196,7 @@ MonoBehaviour:
   onStart: 0
   timeToComplete: 3
   message: 
+  followUpDiaglogue: {fileID: 0}
   textField: {fileID: 2265362222277486342}
   buttonPressPrompt: {fileID: 2265362222265616513}
 --- !u!1 &2265362221939136876

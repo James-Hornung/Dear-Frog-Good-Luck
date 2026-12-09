@@ -11,6 +11,7 @@ public class DialogueController : MonoBehaviour
     [SerializeField] private bool onStart;
     [SerializeField] private float timeToComplete;
     [SerializeField] private string message;
+    [SerializeField] private GameObject followUpDiaglogue;
 
     [SerializeField] private TMP_Text textField;
     [SerializeField] private TMP_Text buttonPressPrompt;
@@ -61,10 +62,17 @@ public class DialogueController : MonoBehaviour
                     this.textField.text = this.message;
                     this.i = this.message.Length;
                 } else {
+                    if (this.followUpDiaglogue != null) {
+                        this.followUpDiaglogue.SendMessage("go");
+                    }
                     Destroy(this.gameObject);
                 }
             }
         }
+    }
+
+    public void go() {
+        this.go(this.message);
     }
 
     public void go(string message) {
