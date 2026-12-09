@@ -191,7 +191,7 @@ public class InvitationManager : MonoBehaviour
         }
 
         //Debug.Log(gameManager.remainingTime);
-        if (interactAction.action.WasPressedThisFrame())
+        if (interactAction.action.WasPressedThisFrame() && this.finalTutorialDialogue == null)
         {
             initialViewActive = false;
             isFlippedToHidden = !isFlippedToHidden;
