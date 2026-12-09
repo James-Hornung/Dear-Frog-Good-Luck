@@ -830,7 +830,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minX: -1.72
   maxX: 1.68
-  endOfVegetableMargin: 0.01
+  endOfVegetableMargin: 0.1
   maskTransform: {fileID: 1723129845}
   rectTrans: {fileID: 593282009}
   spriteRenderer: {fileID: 593282008}
@@ -1996,7 +1996,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minX: -1.72
   maxX: 1.68
-  endOfVegetableMargin: 0.01
+  endOfVegetableMargin: 0.1
   maskTransform: {fileID: 1632426928}
   rectTrans: {fileID: 1657575848}
   spriteRenderer: {fileID: 1657575847}
@@ -2260,7 +2260,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   minX: -1.72
   maxX: 1.68
-  endOfVegetableMargin: 0.01
+  endOfVegetableMargin: 0.1
   maskTransform: {fileID: 1934019968}
   rectTrans: {fileID: 1779051655}
   spriteRenderer: {fileID: 1779051654}
