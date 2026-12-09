@@ -4,14 +4,18 @@ using UnityEngine;
 
 public class PictureShuffler : MonoBehaviour
 {
-
+    [SerializeField] private GameObject tutorialDialogue;
+    [SerializeField] private GameObject finalTutorialDialogue;
     [SerializeField] private List<RectTransform> pictures;
 
     private GameManager gameManager;
 
+    private bool tutorialDialogueDone;
+
     void Awake()
     {
         this.gameManager = FindObjectOfType<GameManager>();
+        this.tutorialDialogueDone = false;
     }
 
     // Start is called before the first frame update
@@ -19,13 +23,17 @@ public class PictureShuffler : MonoBehaviour
     {
         if (this.gameManager.isThisChoresFirstVisit()) {
             this.shuffle();
+            this.tutorialDialogue.SendMessage("go");
         }
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if (!this.tutorialDialogueDone && this.finalTutorialDialogue == null) {
+            this.tutorialDialogueDone = true;
+            this.gameManager.startHawkTimer();
+        }
     }
 
     private void shuffle() {

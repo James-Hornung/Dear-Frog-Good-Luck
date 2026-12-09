@@ -40,7 +40,11 @@ public class GameManager : MonoBehaviour
     private Dictionary<string, Vector3> correctCoords; // Gets set during the first awake of the sorting game. Score is calculated by comparing with the coordinates of the pictureCoords dict, disgusting I know
 
     //chopping game
-    private int chops;
+    private int choppingScoreSum;
+    private int vegetableCount;
+
+    //game scores
+    private Dictionary<string, int> choreScores;
 
     private void Awake()
     {
@@ -62,14 +66,12 @@ public class GameManager : MonoBehaviour
         this.pictureCoords = new Dictionary<string, Vector3>();
         this.correctCoords = new Dictionary<string, Vector3>();
 
-        this.chops = 0;
-
-        if (!frog) clipboardPanel.SetActive(false);
+        this.choppingScoreSum = 0;
+        this.vegetableCount = 0;
     }
 
     public void Update()
     {
-        // Debug.Log(this.chops);
         if (!isTimerRunning || remainingTime <= 0f)
         {
             return;
@@ -145,7 +147,6 @@ public class GameManager : MonoBehaviour
     private int calculatePictureSortingScore() {
         int score = 0;
         foreach (string pictureName in this.pictureCoords.Keys) {
-            Debug.Log(pictureName);
             if (this.pictureCoords[pictureName] == this.correctCoords[pictureName]) {
                 score++;
             }
@@ -156,8 +157,46 @@ public class GameManager : MonoBehaviour
 
     //chopping game
 
-    public void logChops(int _chops) {
-        this.chops += _chops;
+    public void logChoppingScore(int score) {
+        this.choppingScoreSum += score;
+        this.vegetableCount++;
+    }
+
+    // scores
+
+    private void calculateScores() {
+        this.choreScores = new Dictionary<string, int>();
+        int score;
+        
+        //tablelaying
+        
+        //memory
+        int correct = (int) this.correctVsIncorrectInvitations.x;
+        int incorrect = (int) this.correctVsIncorrectInvitations.y;
+        
+        float percentCorrect = correct / (correct + incorrect);
+        
+        score = (int) (percentCorrect * 100f);
+        
+        this.choreScores["inviteSorting"] = score;
+
+        //sorting
+        if (this.correctCoords["Son"] == this.pictureCoords["Frog"]) {
+            this.choreScores["portraitPuzzle"] = -1;
+        } else {
+            score = 0;
+            foreach (string name in this.pictureCoords.Keys) {
+                if (this.pictureCoords[name] == this.correctCoords[name]) {
+                    score++;
+                }
+            }
+            this.choreScores["portraitPuzzle"] = score;
+        }
+
+        //choppingGame
+        float meanChoppingScore = this.choppingScoreSum / this.vegetableCount;
+        score = (int) (meanChoppingScore * 100f);
+        this.choreScores["choppingGame"] = score;
     }
 
     // ===== end =====
@@ -170,10 +209,17 @@ public class GameManager : MonoBehaviour
     {
         timerSpeedMultiplier = defaultTimerSpeed;
     }
+
+    public void startHawkTimer() {
+        isTimerRunning = true;
+    }
+
     public void EnterChore(string choreSceneName)
     {
-        isTimerRunning = true;
         this.currentScene = choreSceneName;
+        if (!this.isThisChoresFirstVisit()) {
+            this.startHawkTimer();
+        }
         SceneManager.LoadScene(choreSceneName);
     }
 
@@ -192,5 +238,9 @@ public class GameManager : MonoBehaviour
     {
         this.tasks = tasks;
         // trigger ending here.
+    }
+
+    public bool isFrog() {
+        return frog;
     }
 }

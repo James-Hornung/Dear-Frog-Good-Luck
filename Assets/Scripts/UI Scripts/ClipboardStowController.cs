@@ -25,8 +25,12 @@ public class ClipboardStowController : MonoBehaviour
     private bool isStowed;
     private Coroutine flickerRoutine;
 
+    private GameManager gameManager;
+
     private void Awake()
     {
+        gameManager = FindObjectOfType<GameManager>();
+
         isStowed = startStowed;
         wrapperRect.anchoredPosition = isStowed ? stowedAnchoredPosition : openAnchoredPosition;
 
@@ -34,6 +38,8 @@ public class ClipboardStowController : MonoBehaviour
         stowShowButton.onClick.AddListener(OnStowShowClicked);
 
         ApplyIdleSprite();
+
+        gameObject.SetActive(gameManager.isFrog());
     }
 
     private void Update()

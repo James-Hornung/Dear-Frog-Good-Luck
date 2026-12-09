@@ -14,8 +14,12 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private float speed = 4f;
     [SerializeField] private InputActionReference move;
+    [SerializeField] private GameObject tutorialDialogue;
+    [SerializeField] private GameObject finalTutorialDialogue;
     [SerializeField] private List<PrefabNamePair> objectPrefabs;
     private Dictionary<Objects, GameObject> objectPrefabsDict;
+
+    private GameManager gameManager;
 
     private Rigidbody2D rBody;
     
@@ -29,9 +33,14 @@ public class PlayerController : MonoBehaviour
 
     private static float objectOffset = 0.75f;
 
+    private bool tutorialDialogueDone;
+
     void Awake() {
+        this.gameManager = FindObjectOfType<GameManager>();
+
         this.rBody = this.GetComponent<Rigidbody2D>();
-        //this.interact = InputSystem.actions.FindAction("TableLaying/Interact", thowIfNotFound: true);
+
+        this.tutorialDialogueDone = false;
 
         this.objectPrefabsDict = new Dictionary<Objects, GameObject>();
         foreach (PrefabNamePair namePrehabPair in this.objectPrefabs)
@@ -44,6 +53,10 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         this.tryingToPlace = false;
+
+        if (this.gameManager.isThisChoresFirstVisit()) {
+            this.tutorialDialogue.SendMessage("go");
+        }
     }
 
     // Update is called once per frame
@@ -51,16 +64,19 @@ public class PlayerController : MonoBehaviour
     {
         this.direction = move.action.ReadValue<Vector2>();
 
-        //if (interact.WasPressedThisFrame()) {
-            // interact
-        //}
+        if (!this.tutorialDialogueDone && this.finalTutorialDialogue == null) {
+            this.tutorialDialogueDone = true;
+            this.gameManager.startHawkTimer();
+        }
     }
 
     void FixedUpdate()
     {
-        this.rBody.MovePosition(this.rBody.position + this.direction * this.speed * Time.fixedDeltaTime);
-        if (this.direction.magnitude != 0) {
-            this.rBody.SetRotation(Mathf.Atan2(this.direction.y, this.direction.x) * Mathf.Rad2Deg - 90f);
+        if (this.tutorialDialogueDone) {
+            this.rBody.MovePosition(this.rBody.position + this.direction * this.speed * Time.fixedDeltaTime);
+            if (this.direction.magnitude != 0) {
+                this.rBody.SetRotation(Mathf.Atan2(this.direction.y, this.direction.x) * Mathf.Rad2Deg - 90f);
+            }
         }
     }
 
