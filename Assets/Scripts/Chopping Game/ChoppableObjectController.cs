@@ -35,7 +35,18 @@ public class ChoppableObjectController : MonoBehaviour
     }
     
     void OnDestroy() {
-        this.gameManager.logChops(this.cuts.Count - 1);
+        float widthSum = 0;
+        int count = 0;
+        float width;
+        for (int i = 0; i < this.cuts.Count - 1; i++) {
+            width = Mathf.Abs(this.cuts[i+1] - this.cuts[i]);
+            widthSum += width;
+            count++;
+        }
+        float mean = widthSum / count;
+        float meanAsPercent = mean / Mathf.Abs(this.maxX - this.minX);
+        int score = (int) (meanAsPercent * 100);
+        this.gameManager.logChoppingScore(score);
     }
 
     private void spawnCutPiece() {
