@@ -14,6 +14,8 @@ public class DialogueController : MonoBehaviour
 
     [SerializeField] private TMP_Text textField;
     [SerializeField] private TMP_Text buttonPressPrompt;
+
+    private Canvas canvas;
     
     private bool begun;
     private bool speaking;
@@ -28,6 +30,9 @@ public class DialogueController : MonoBehaviour
         this.i = 0;
 
         this.buttonPressPrompt.text = "Press any button to skip";
+
+        this.canvas = this.GetComponent<Canvas>();
+        this.canvas.enabled = false;
     }
 
     // Start is called before the first frame update
@@ -63,6 +68,7 @@ public class DialogueController : MonoBehaviour
     }
 
     public void go(string message) {
+        this.canvas.enabled = true;
         this.message = message;
         this.begun = true;
         this.speaking = true;
