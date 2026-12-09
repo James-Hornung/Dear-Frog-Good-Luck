@@ -14,8 +14,11 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private float speed = 4f;
     [SerializeField] private InputActionReference move;
+    [SerializeField] private GameObject tutorialDialogue;
     [SerializeField] private List<PrefabNamePair> objectPrefabs;
     private Dictionary<Objects, GameObject> objectPrefabsDict;
+
+    private GameManager gameManager;
 
     private Rigidbody2D rBody;
     
@@ -30,6 +33,8 @@ public class PlayerController : MonoBehaviour
     private static float objectOffset = 0.75f;
 
     void Awake() {
+        this.gameManager = FindObjectOfType<GameManager>();
+
         this.rBody = this.GetComponent<Rigidbody2D>();
         //this.interact = InputSystem.actions.FindAction("TableLaying/Interact", thowIfNotFound: true);
 
@@ -44,6 +49,10 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         this.tryingToPlace = false;
+
+        if (this.gameManager.isThisChoresFirstVisit()) {
+            this.tutorialDialogue.SendMessage("go");
+        }
     }
 
     // Update is called once per frame
