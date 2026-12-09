@@ -130,6 +130,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2265362221234174056, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2265362221465985859, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -218,6 +222,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialogueCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 2265362221465985864, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2265362221465985871, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
       propertyPath: message
       value: My inspection report is ready for you to review your majesty
@@ -234,6 +242,18 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 74ad8695d0de9c94ca1b472f06d1318a, type: 3}
+    - target: {fileID: 2265362221939136876, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362222265616514, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362222277486343, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
 --- !u!1 &29143099
@@ -538,6 +558,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialogueCanvas (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 2265362221465985864, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2265362221465985871, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
       propertyPath: message
       value: Frog, find me a new servant
@@ -550,6 +574,30 @@ PrefabInstance:
       propertyPath: followUpDiaglogue
       value: 
       objectReference: {fileID: 1627404413}
+    - target: {fileID: 2265362221939136866, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136866, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 0dc1f7e7e749aa748b8d73c61e7ce90d, type: 3}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -453
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -293
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
 --- !u!1 &297152379 stripped
@@ -652,6 +700,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialogueCanvas (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 2265362221465985864, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2265362221465985871, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
       propertyPath: message
       value: COMPLETELY FAILED ME
@@ -664,6 +716,30 @@ PrefabInstance:
       propertyPath: followUpDiaglogue
       value: 
       objectReference: {fileID: 1954860432}
+    - target: {fileID: 2265362221939136866, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136866, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 0dc1f7e7e749aa748b8d73c61e7ce90d, type: 3}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -453
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -293
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
 --- !u!1 &346540220 stripped
@@ -3351,6 +3427,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2265362221234174056, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2265362221465985859, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -3451,6 +3531,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialogueCanvas (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 2265362221465985864, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2265362221465985871, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
       propertyPath: message
       value: Thank you frog, lets have a look
@@ -3463,6 +3547,42 @@ PrefabInstance:
       propertyPath: followUpDiaglogue
       value: 
       objectReference: {fileID: 2103292615}
+    - target: {fileID: 2265362221939136866, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136866, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 0dc1f7e7e749aa748b8d73c61e7ce90d, type: 3}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -453
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -293
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136876, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362222265616514, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362222277486343, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
 --- !u!1 &658782654 stripped
@@ -3565,6 +3685,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialogueCanvas (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 2265362221465985864, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2265362221465985871, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
       propertyPath: message
       value: Mouse, it is clear to see that you have...
@@ -3577,6 +3701,30 @@ PrefabInstance:
       propertyPath: followUpDiaglogue
       value: 
       objectReference: {fileID: 346540220}
+    - target: {fileID: 2265362221939136866, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136866, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 0dc1f7e7e749aa748b8d73c61e7ce90d, type: 3}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -453
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -293
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
 --- !u!1 &877328555 stripped
@@ -3661,7 +3809,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 960484525}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: -3, y: -2.6, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11684,6 +11832,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialogueCanvas (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 2265362221465985864, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2265362221465985871, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
       propertyPath: message
       value: Hmmmmmm
@@ -11696,6 +11848,30 @@ PrefabInstance:
       propertyPath: followUpDiaglogue
       value: 
       objectReference: {fileID: 877328555}
+    - target: {fileID: 2265362221939136866, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136866, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 0dc1f7e7e749aa748b8d73c61e7ce90d, type: 3}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -453
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -293
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
 --- !u!1 &1426372203 stripped
@@ -11798,6 +11974,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialogueCanvas (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 2265362221465985864, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2265362221465985871, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
       propertyPath: message
       value: '*shakily* Yes your majesty'
@@ -11810,6 +11990,10 @@ PrefabInstance:
       propertyPath: followUpDiaglogue
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136866, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 74ad8695d0de9c94ca1b472f06d1318a, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
 --- !u!1 &1627404413 stripped
@@ -11912,6 +12096,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialogueCanvas (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 2265362221465985864, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2265362221465985871, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
       propertyPath: message
       value: The table is poorly laid, dinner incorrectly prepared
@@ -11920,6 +12108,30 @@ PrefabInstance:
       propertyPath: followUpDiaglogue
       value: 
       objectReference: {fileID: 2052530141}
+    - target: {fileID: 2265362221939136866, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136866, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 0dc1f7e7e749aa748b8d73c61e7ce90d, type: 3}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -453
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -293
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
 --- !u!1 &1954860432 stripped
@@ -12106,6 +12318,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialogueCanvas (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 2265362221465985864, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2265362221465985871, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
       propertyPath: message
       value: UNNACCEPTABLE
@@ -12117,6 +12333,30 @@ PrefabInstance:
     - target: {fileID: 2265362221465985871, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
       propertyPath: followUpDiaglogue
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136866, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136866, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 0dc1f7e7e749aa748b8d73c61e7ce90d, type: 3}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -453
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -293
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
@@ -12132,6 +12372,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2265362221234174056, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2265362221465985859, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -12220,6 +12464,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DialogueCanvas (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 2265362221465985864, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2265362221465985871, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
       propertyPath: message
       value: '*Gulp*'
@@ -12236,6 +12484,18 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 80ede2755eef58e468f0bdc830f50fac, type: 3}
+    - target: {fileID: 2265362221939136876, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362222265616514, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362222277486343, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
 --- !u!1 &2103292615 stripped

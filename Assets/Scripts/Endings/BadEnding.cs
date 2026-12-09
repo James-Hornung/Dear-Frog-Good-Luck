@@ -11,7 +11,7 @@ public class BadEnding : Ending
     private Rigidbody2D rb2D;
 
     private Vector2 endOfWalk = new Vector2(-1.7f, -1f);
-    private float timeToWalk = .5f;
+    private float timeToWalk = .25f;
 
     private int stage;
 
