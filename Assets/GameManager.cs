@@ -155,6 +155,48 @@ public class GameManager : MonoBehaviour
         return score;
     }
 
+    public string getWorldPortraitName(int n) {
+        // n:
+        // 0 = left
+        // 1 = middle
+        // 2 = right
+        if (this.pictureCoords.Keys.Count != 0) {
+            Vector3 coordsToBeFound;
+            switch (n) {
+                case 0:
+                    coordsToBeFound = this.correctCoords["Queen"];
+                    break;
+                case 1:
+                    coordsToBeFound = this.correctCoords["King"];
+                    break;
+                case 2:
+                    coordsToBeFound = this.correctCoords["Frog"];
+                    break;
+                default:
+                    coordsToBeFound = new Vector3(-1f, -1f, -1f);
+                    break;
+            }
+
+            foreach(string name in this.pictureCoords.Keys) {
+                if (this.pictureCoords[name] == coordsToBeFound) {
+                    return name;
+                }
+            }
+            return null;
+        } else {
+            switch (n) {
+                case 0:
+                    return "Queen";
+                case 1:
+                    return "King";
+                case 2:
+                    return "Frog";
+                default:
+                    return "";
+            }
+        }
+    }
+
     //chopping game
 
     public void logChoppingScore(int score) {
