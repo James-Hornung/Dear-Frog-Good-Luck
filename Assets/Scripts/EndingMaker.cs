@@ -8,10 +8,10 @@ public class EndingMaker : MonoBehaviour
     private float hawkHappiness = 50; // between 0 and 100
     public int DecideEnding(Dictionary<string, int> choreScore, List<TaskItem> tasks )
     {
-        int rawTableScore = choreScore.Get("tableLaying");
-        int rawInviteScore = choreScore.Get("inviteSorting");
-        int rawPortraitScore = choreScore.Get("portraitPuzzle");
-        int rawChoppingScore = choreScore.Get("choppingGame");
+        int rawTableScore = choreScore["tableLaying"];
+        int rawInviteScore = choreScore["inviteSorting"];
+        int rawPortraitScore = choreScore["portraitPuzzle"];
+        int rawChoppingScore = choreScore["choppingGame"];
 
 
         // Calculate Table Laying
@@ -27,6 +27,7 @@ public class EndingMaker : MonoBehaviour
         switch (choreScore, hawkHappiness)
         {
         }
+        return 1;
     }
 
 }
