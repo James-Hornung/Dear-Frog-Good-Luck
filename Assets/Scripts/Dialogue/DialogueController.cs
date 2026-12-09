@@ -66,6 +66,7 @@ public class DialogueController : MonoBehaviour
                 if (this.i < this.message.Length) {
                     this.textField.text = this.message;
                     this.i = this.message.Length;
+                    this.buttonPressPrompt.text = "Press any button to continue";
                 } else {
                     if (this.followUpDiaglogue != null) {
                         this.followUpDiaglogue.SendMessage("go");
