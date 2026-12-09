@@ -37,10 +37,10 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
-    void OnDestroy() 
+    void OnDestroy()
     {
         this.gameManager.setPictureCoords(this.gameObject.name, this.rectTrans.position);
     }
@@ -60,7 +60,7 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
 
         Vector2 firstPosition = first.rectTrans.anchoredPosition;
         first.rectTrans.anchoredPosition = this.rectTrans.anchoredPosition;
-        this.rectTrans.anchoredPosition = firstPosition; 
+        this.rectTrans.anchoredPosition = firstPosition;
     }
 
     // On Right Click
