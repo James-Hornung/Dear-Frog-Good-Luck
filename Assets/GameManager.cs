@@ -69,7 +69,7 @@ public class GameManager : MonoBehaviour
 
     public void Update()
     {
-        Debug.Log(this.chops);
+        // Debug.Log(this.chops);
         if (!isTimerRunning || remainingTime <= 0f)
         {
             return;
