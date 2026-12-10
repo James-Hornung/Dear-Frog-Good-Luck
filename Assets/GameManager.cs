@@ -327,6 +327,20 @@ public class GameManager : MonoBehaviour
         int score;
 
         //tablelaying
+        int[] xs =  new int[] {1, 2, 4, 8, 16, 32, 64 };
+        int placed = 0;
+        int total = 0;
+        foreach(int state in this.placematStates.Values) {
+            foreach (int x in xs) {
+                if ((state & x) != 0) {
+                    placed++;
+                }
+                total++;
+            }
+        }
+        int percentPlaced = placed / total;
+        score = Mathf.Clamp(Mathf.RoundToInt(percentPlaced * 10f), 1, 10);
+        this.choreScores["tableLaying"] = score;
 
         //memory
         int correct = (int) this.correctVsIncorrectInvitations.x;
@@ -379,6 +393,18 @@ public class GameManager : MonoBehaviour
                 stat = $"{correct}/{this.pictureCoords.Keys.Count}";
                 break;
             case 1: //Cutlery Laid
+                int[] xs =  new int[] {1, 2, 4, 8, 16, 32, 64 };
+                int placed = 0;
+                int total = 0;
+                foreach(int state in this.placematStates.Values) {
+                    foreach (int x in xs) {
+                        if ((state & x) != 0) {
+                            placed++;
+                        }
+                        total++;
+                    }
+                }
+                stat = $"{placed}/{total}";
                 break;
             case 2: //Invitations Correct
                 stat = $"{this.correctVsIncorrectInvitations.x}/{this.correctVsIncorrectInvitations.x + this.correctVsIncorrectInvitations.y}";

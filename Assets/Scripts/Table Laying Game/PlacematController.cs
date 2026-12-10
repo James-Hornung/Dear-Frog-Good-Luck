@@ -71,7 +71,9 @@ public class PlacematController : MonoBehaviour
     }
 
     void OnDestroy() {
-        this.gameManager.setPlacematState(new Vector2(this.id, this.state));
+        if (this.inMinigame) {
+            this.gameManager.setPlacematState(new Vector2(this.id, this.state));
+        }
     }
 
     private void updateSprite() {
