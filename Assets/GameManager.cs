@@ -448,13 +448,13 @@ public class GameManager : MonoBehaviour
                 SceneManager.LoadScene("BadMouse-Puke");
                 break;
             case 3:
-                SceneManager.LoadScene("Good");
+                SceneManager.LoadScene("Good-BadInvites");
                 break;
             case 4:
                 SceneManager.LoadScene("Good");
                 break;
             case 5:
-                SceneManager.LoadScene("Good-BadInvites");
+                SceneManager.LoadScene("Good");
                 break;
             case 6:
                 SceneManager.LoadScene("BadFrog");

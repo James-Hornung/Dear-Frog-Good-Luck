@@ -10,6 +10,10 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
     [SerializeField] private GameObject text;
     [SerializeField] private Sprite front;
     [SerializeField] private Sprite back;
+    [SerializeField] private AudioClip swapSound;
+    [SerializeField] private AudioClip flipSound;
+
+    private AudioSource audioSource;
 
     private static PictureController firstSelected;
     private static PictureController currentlyShowingText;
@@ -25,6 +29,7 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
     void Awake() {
         this.rectTrans = this.GetComponent<RectTransform>();
         this.image = this.GetComponent<Image>();
+        this.audioSource = this.GetComponent<AudioSource>();
 
         this.gameManager = FindObjectOfType<GameManager>();
 
@@ -71,6 +76,8 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
         Vector2 firstPosition = first.rectTrans.anchoredPosition;
         first.rectTrans.anchoredPosition = this.rectTrans.anchoredPosition;
         this.rectTrans.anchoredPosition = firstPosition;
+
+        this.audioSource.PlayOneShot(this.swapSound);
     }
 
     // On Right Click
@@ -87,6 +94,8 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
             } else {
                 currentlyShowingText = null;
             }
+            this.audioSource.pitch = Random.Range(0.9f, 1.1f);
+            this.audioSource.PlayOneShot(this.flipSound);
         }
     }
 
