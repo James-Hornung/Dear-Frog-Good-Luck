@@ -5695,7 +5695,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79a8dc63a383fe64e9c3c80e592f4662, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  startingTime: 420
+  startingTime: 600
   defaultTimerSpeed: 1
   pauseWhenNotInChore: 1
   timerSpeedMultiplier: 1
@@ -6122,7 +6122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   progressSlider: {fileID: 1501405892}
-  totalDuration: 180
+  totalDuration: 600
 --- !u!1 &1507919204
 GameObject:
   m_ObjectHideFlags: 0

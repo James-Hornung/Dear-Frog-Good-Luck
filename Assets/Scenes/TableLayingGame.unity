@@ -256,7 +256,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   progressSlider: {fileID: 190772989}
-  totalDuration: 180
+  totalDuration: 600
 --- !u!114 &190772989
 MonoBehaviour:
   m_ObjectHideFlags: 0
