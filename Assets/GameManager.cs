@@ -348,7 +348,7 @@ public class GameManager : MonoBehaviour
                 SceneManager.LoadScene("BagFrog");
                 break;
             case 7:
-                SceneManager.LoadScene("GoodFro-Pardoned");
+                SceneManager.LoadScene("GoodFrog-Pardoned");
                 break;
         }
     }
