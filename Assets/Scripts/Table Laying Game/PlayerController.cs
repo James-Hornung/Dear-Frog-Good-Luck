@@ -13,6 +13,8 @@ public class PlayerController : MonoBehaviour
     }
 
     [SerializeField] private float speed = 4f;
+    [SerializeField] private float acceleration = 20f;
+    [SerializeField] private float moveThreshold = 0.01f;
     [SerializeField] private InputActionReference move;
     [SerializeField] private GameObject tutorialDialogue;
     [SerializeField] private GameObject finalTutorialDialogue;
@@ -21,28 +23,38 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private List<PrefabNamePair> objectPrefabs;
     private Dictionary<Objects, GameObject> objectPrefabsDict;
 
+    [SerializeField] private Animator animator;
+
     private GameManager gameManager;
 
     private Rigidbody2D rBody;
     private AudioSource audioSource;
-    
+
     private Objects? currentlyHolding;
     private Transform child;
     private bool tryingToPlace;
 
     private InputAction interact;
-    
+
     private Vector2 direction;
+    private Vector2 lastMoveDirection = Vector2.down;
 
     private static float objectOffset = 0.75f;
 
     private bool tutorialDialogueDone;
+
+    private static readonly int MoveXHash = Animator.StringToHash("MoveX");
+    private static readonly int MoveYHash = Animator.StringToHash("MoveY");
+    private static readonly int IsMovingHash = Animator.StringToHash("IsMoving");
 
     void Awake() {
         this.gameManager = FindObjectOfType<GameManager>();
 
         this.rBody = this.GetComponent<Rigidbody2D>();
         this.audioSource = this.GetComponent<AudioSource>();
+
+        if (this.animator == null)
+            this.animator = this.GetComponentInChildren<Animator>();
 
         this.tutorialDialogueDone = false;
 
@@ -67,6 +79,7 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         this.direction = move.action.ReadValue<Vector2>();
+        UpdateAnimatorParameters();
 
         if (!this.tutorialDialogueDone && this.finalTutorialDialogue == null) {
             this.tutorialDialogueDone = true;
@@ -77,11 +90,33 @@ public class PlayerController : MonoBehaviour
     void FixedUpdate()
     {
         if (this.tutorialDialogueDone) {
-            this.rBody.MovePosition(this.rBody.position + this.direction * this.speed * Time.fixedDeltaTime);
-            if (this.direction.magnitude != 0) {
-                this.rBody.SetRotation(Mathf.Atan2(this.direction.y, this.direction.x) * Mathf.Rad2Deg - 90f);
-            }
+            Vector2 targetVelocity = this.direction * this.speed;
+            this.rBody.velocity = Vector2.MoveTowards(
+                this.rBody.velocity,
+                targetVelocity,
+                this.acceleration * Time.fixedDeltaTime
+            );
         }
+        else {
+            this.rBody.velocity = Vector2.zero;
+        }
+    }
+
+    private void UpdateAnimatorParameters()
+    {
+        if (this.animator == null || this.animator.runtimeAnimatorController == null)
+            return;
+
+        bool isMoving = this.tutorialDialogueDone && this.direction.sqrMagnitude > this.moveThreshold * this.moveThreshold;
+
+        if (isMoving)
+        {
+            this.lastMoveDirection = this.direction.normalized;
+        }
+
+        this.animator.SetBool(IsMovingHash, isMoving);
+        this.animator.SetFloat(MoveXHash, this.lastMoveDirection.x);
+        this.animator.SetFloat(MoveYHash, this.lastMoveDirection.y);
     }
 
     void OnCollisionEnter2D(Collision2D collision) {
