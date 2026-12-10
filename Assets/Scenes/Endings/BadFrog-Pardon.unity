@@ -708,8 +708,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2265362221465985871, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
       propertyPath: message
-      value: But I can see that the table is poorly laid and dinner is incorrectly
-        prepared
+      value: But I can see that everything is a shambles!
       objectReference: {fileID: 0}
     - target: {fileID: 2265362221465985871, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
       propertyPath: timeToComplete
