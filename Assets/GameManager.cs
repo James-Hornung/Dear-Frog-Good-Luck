@@ -394,6 +394,9 @@ public class GameManager : MonoBehaviour
             this.choresVisited.Add(this.currentScene);
         }
         this.currentScene = this.worldSceneName;
+        if (!this.choreVisited(this.currentScene)) { // duplicate on purpose
+            this.choresVisited.Add(this.currentScene);
+        }
         SceneManager.LoadScene(worldSceneName);
     }
 

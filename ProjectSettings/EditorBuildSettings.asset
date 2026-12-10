@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Main Menu.unity
     guid: 43fd72a27f2066e4e8ee4686aeaa0095
   - enabled: 1
+    path: Assets/Scenes/Credits.unity
+    guid: e4df76d4be8444742a4dd1b8512df5a2
+  - enabled: 1
     path: Assets/Scenes/Main World.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
