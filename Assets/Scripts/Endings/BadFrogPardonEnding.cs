@@ -10,6 +10,8 @@ public class BadFrogPardonEnding : Ending
     [SerializeField] GameObject secondDialogue;
     [SerializeField] Rigidbody2D cameraRB2D;
 
+    private GameManager gameManager;
+
     private Rigidbody2D rb2D;
 
     private Vector2 endOfWalk = new Vector2(-3f, 2f);

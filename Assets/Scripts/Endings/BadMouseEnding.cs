@@ -1,12 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BadMouseEnding : Ending
 {
     [SerializeField] GameObject finalDialogueOfFirstInteraction;
     [SerializeField] GameObject secondDialogue;
     [SerializeField] GameObject mouse;
+
+    private GameManager gameManager;
 
     private Rigidbody2D rb2D;
 

@@ -8,6 +8,8 @@ public class BadFrogEnding : Ending
     [SerializeField] GameObject secondDialogue;
     //[SerializeField] GameObject Frog;
 
+    private GameManager gameManager;
+
     private Rigidbody2D rb2D;
 
     private Vector2 endOfWalk = new Vector2(-4.3f, -1f);
