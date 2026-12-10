@@ -6,6 +6,7 @@ using UnityEngine;
 public class PlacematController : MonoBehaviour
 {
     [SerializeField] private int id;
+    [SerializeField] private bool inMinigame;
 
     [Header("Masks")]
     [SerializeField] private GameObject plateSpriteMask;
@@ -58,7 +59,9 @@ public class PlacematController : MonoBehaviour
             this.state = savedState;
             this.updateSprite();
         }
-        this.player = GameObject.Find("Player");
+        if (this.inMinigame) {
+            this.player = GameObject.Find("Player");
+        }
     }
 
     // Update is called once per frame

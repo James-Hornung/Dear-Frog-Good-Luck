@@ -499,6 +499,10 @@ PrefabInstance:
       propertyPath: id
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
+      propertyPath: inMinigame
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
 --- !u!4 &247277566 stripped
@@ -5585,6 +5589,10 @@ PrefabInstance:
       propertyPath: id
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
+      propertyPath: inMinigame
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
 --- !u!4 &687426928 stripped
@@ -5698,6 +5706,10 @@ PrefabInstance:
     - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: id
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
+      propertyPath: inMinigame
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
@@ -5964,6 +5976,10 @@ PrefabInstance:
       propertyPath: id
       value: 11
       objectReference: {fileID: 0}
+    - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
+      propertyPath: inMinigame
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
 --- !u!4 &772458651 stripped
@@ -6085,6 +6101,10 @@ PrefabInstance:
     - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: id
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
+      propertyPath: inMinigame
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
@@ -6701,6 +6721,10 @@ PrefabInstance:
     - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: id
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
+      propertyPath: inMinigame
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
@@ -10454,6 +10478,10 @@ PrefabInstance:
       propertyPath: id
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
+      propertyPath: inMinigame
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
 --- !u!4 &1465140777 stripped
@@ -10571,6 +10599,10 @@ PrefabInstance:
     - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: id
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
+      propertyPath: inMinigame
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
@@ -10765,6 +10797,10 @@ PrefabInstance:
     - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: id
       value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
+      propertyPath: inMinigame
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
@@ -11031,6 +11067,10 @@ PrefabInstance:
       propertyPath: id
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
+      propertyPath: inMinigame
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
 --- !u!4 &1670037677 stripped
@@ -11216,6 +11256,10 @@ PrefabInstance:
     - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: id
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
+      propertyPath: inMinigame
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
@@ -11809,6 +11853,10 @@ PrefabInstance:
     - target: {fileID: 7325706267703041370, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 8077144262363493324, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
+      propertyPath: inMinigame
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
