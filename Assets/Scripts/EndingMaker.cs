@@ -82,7 +82,7 @@ public class EndingMaker
         int inviteTaskScore = calcTaskScoreModifier(rawInviteScore);
 
         int rawPortraitScore = choreScore.TryGetValue("portraitPuzzle", out int p) ? p : 3;
-        int portraitTaskScore = calcTaskScoreModifier(rawPortraitScore);
+        int portraitTaskScore = (rawPortraitScore == -1) ? 0 : calcTaskScoreModifier(rawPortraitScore);
 
         int rawChoppingScore = choreScore.TryGetValue("choppingGame", out int c) ? c : 3;
         int choppingTaskScore = calcTaskScoreModifier(rawChoppingScore);
@@ -146,7 +146,7 @@ public class EndingMaker
             }
         }else
         {
-            if (!(portraitTaskScore == -1))
+            if (!(rawPortraitScore == -1))
             {
                 return 6;
             }
