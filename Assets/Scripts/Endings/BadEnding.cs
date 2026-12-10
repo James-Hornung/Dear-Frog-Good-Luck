@@ -17,7 +17,8 @@ public class BadEnding : Ending
 
     private float timeOfStageTransition;
 
-    void Awake() {
+    void Awake()
+    {
         this.gameManager = FindObjectOfType<GameManager>();
 
         this.rb2D = this.GetComponent<Rigidbody2D>();
