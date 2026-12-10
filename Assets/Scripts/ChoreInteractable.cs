@@ -16,16 +16,38 @@ public class ChoreInteractable : MonoBehaviour, IInteractable
     }
     public void Interact()
     {
-        if (!(singleTimeChore && gameManager.choreVisited(_choreSceneName))) {
-            gameManager.EnterChore(_choreSceneName);
+        if (this.gameManager.isFrog()) {
+            if (this._choreSceneName == "Sorting Game") {
+                gameManager.EnterChore(_choreSceneName);
+            }
+        } else {
+            if (this.singleTimeChore) {
+                if (!this.gameManager.choreVisited(this._choreSceneName)) {
+                    this.gameManager.EnterChore(this._choreSceneName);
+                }
+            } else {
+                this.gameManager.EnterChore(this._choreSceneName);
+            }
         }
     }
 
     public string getInteractionText() {
-        if (singleTimeChore && gameManager.choreVisited(_choreSceneName)) {
-            return "";
+        if (this.gameManager.isFrog()) {
+            if (this._choreSceneName == "Sorting Game") {
+                return _interactionText;
+            } else {
+                return "";
+            }
         } else {
-            return _interactionText;
+            if (this.singleTimeChore) {
+                if (!this.gameManager.choreVisited(this._choreSceneName)) {
+                    return _interactionText;
+                } else {
+                    return "";
+                }
+            } else {
+                return _interactionText;
+            }
         }
     }
 }

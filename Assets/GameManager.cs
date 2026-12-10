@@ -50,6 +50,9 @@ public class GameManager : MonoBehaviour
     //game scores
     private Dictionary<string, int> choreScores;
     private bool pukeEnding = false;
+    
+
+    public bool frogDialogueHappend = false;
 
     private void Awake()
     {
@@ -445,7 +448,7 @@ public class GameManager : MonoBehaviour
                 break;
             case 2:
                 this.pukeEnding = true;
-                SceneManager.LoadScene("BadMouse-Puke");
+                SceneManager.LoadScene("BadMouse");
                 break;
             case 3:
                 SceneManager.LoadScene("Good-BadInvites");
@@ -460,7 +463,7 @@ public class GameManager : MonoBehaviour
                 SceneManager.LoadScene("BadFrog");
                 break;
             case 7:
-                SceneManager.LoadScene("GoodFrog-Pardoned");
+                SceneManager.LoadScene("BadFrog-Pardoned");
                 break;
         }
     }

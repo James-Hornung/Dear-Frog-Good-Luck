@@ -7,7 +7,7 @@ public class BadFrogEnding : Ending
 {
     [SerializeField] GameObject finalDialogueOfFirstInteraction;
     [SerializeField] GameObject secondDialogue;
-    //[SerializeField] GameObject Frog;
+    [SerializeField] GameObject frog;
 
     private GameManager gameManager;
 
@@ -61,9 +61,13 @@ public class BadFrogEnding : Ending
                 }
                 break;
             
-            case 2: // behead frog
+            case 2: // eat frog
                 if (!this.enoughTimeElapsed(1f)) break;
 
+                Destroy(this.frog);
+
+                // play eat sound?
+                // spawn blood?
                 this.stage++;
                 this.timeOfStageTransition = Time.time;
                 break;
@@ -71,7 +75,7 @@ public class BadFrogEnding : Ending
             case 3: // turn to talk to mouse
                 if (!this.enoughTimeElapsed(1f)) break;
 
-                this.GetComponent<SpriteRenderer>().flipX = false;
+                this.GetComponent<SpriteRenderer>().flipX = true;
 
                 this.stage++;
                 this.timeOfStageTransition = Time.time;

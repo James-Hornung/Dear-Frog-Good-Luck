@@ -12,6 +12,7 @@ public class WorldPlayerController : MonoBehaviour
     [SerializeField] public float acceleration = 20f;
     [SerializeField] private GameObject firstDialogue;
     [SerializeField] private GameObject lastDialogue;
+    [SerializeField] private GameObject frogDialogue;
 
     [Header("Animation Variables")]
     [SerializeField] private Animator animator;
@@ -59,6 +60,10 @@ public class WorldPlayerController : MonoBehaviour
         if (this.gameManager.choreVisited("Main World")) {
             Destroy(this.firstDialogue);
             Destroy(this.lastDialogue);
+        }
+        if (this.gameManager.isFrog() && !this.gameManager.frogDialogueHappend) {
+            this.frogDialogue.SendMessage("go");
+            this.gameManager.frogDialogueHappend = true;
         }
     }
 
