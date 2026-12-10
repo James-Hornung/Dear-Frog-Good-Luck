@@ -24,6 +24,8 @@ public class PictureShuffler : MonoBehaviour
         if (this.gameManager.isThisChoresFirstVisit()) {
             this.shuffle();
             this.tutorialDialogue.SendMessage("go");
+        } else {
+            Destroy(this.finalTutorialDialogue);
         }
     }
 

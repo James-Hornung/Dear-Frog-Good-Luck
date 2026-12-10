@@ -72,6 +72,8 @@ public class PlayerController : MonoBehaviour
 
         if (this.gameManager.isThisChoresFirstVisit()) {
             this.tutorialDialogue.SendMessage("go");
+        } else {
+            Destroy(this.finalTutorialDialogue);
         }
     }
 
