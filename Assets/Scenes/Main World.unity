@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 10470068}
   - component: {fileID: 10470067}
   - component: {fileID: 10470066}
+  - component: {fileID: 10470069}
   m_Layer: 3
   m_Name: Invitation Sorting
   m_TagString: Untagged
@@ -202,6 +203,23 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &10470069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 10470065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18306ecd2a713b94a859ca4e47bdb210, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  papers:
+  - {fileID: 1408297430}
+  - {fileID: 1067989619}
+  - {fileID: 1118069014}
+  - {fileID: 849665617}
 --- !u!1 &24734898
 GameObject:
   m_ObjectHideFlags: 0
