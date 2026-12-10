@@ -2732,7 +2732,7 @@ Animator:
   m_GameObject: {fileID: 683228568}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: aecdbae93b416114998f513c6d14b926, type: 2}
+  m_Controller: {fileID: 9100000, guid: 84ac98e521fab3e4796bda3b851c79f8, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -4531,7 +4531,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1236459535}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.9710946, y: -1.24, z: -2}
+  m_LocalPosition: {x: -2.9710946, y: -1.24, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4557,7 +4557,7 @@ MonoBehaviour:
   acceleration: 20
   animator: {fileID: 683228571}
   frogAnimatorController: {fileID: 9100000, guid: aecdbae93b416114998f513c6d14b926, type: 2}
-  mouseAnimatorController: {fileID: 9100000, guid: aecdbae93b416114998f513c6d14b926, type: 2}
+  mouseAnimatorController: {fileID: 9100000, guid: 84ac98e521fab3e4796bda3b851c79f8, type: 2}
   moveThreshold: 0.01
   interactAction: {fileID: -2592354917698522202, guid: c23ab8c78dc9de44f8d80af85f309cb7, type: 3}
   range: 1
@@ -4974,6 +4974,7 @@ MonoBehaviour:
   clipboardPanel: {fileID: 1624494902}
   tasks: []
   remainingTime: 0
+  playerController: {fileID: 0}
 --- !u!4 &1409973820
 Transform:
   m_ObjectHideFlags: 0

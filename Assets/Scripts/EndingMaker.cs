@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
-public class EndingMaker : MonoBehaviour
+public class EndingMaker
 {
     private float hawkHappiness = 50f; // between 0 and 100
     private float frogBadEnd = 100f;
@@ -14,7 +14,8 @@ public class EndingMaker : MonoBehaviour
     private int calcTaskScoreModifier(int score)
     {
         int[] scoreModifiers = {-5, -4, -3, -2, -1, 1, 2, 3, 4, 5};
-        return scoreModifiers[score-1];
+        int index = Mathf.Clamp(score - 1, 0, scoreModifiers.Length - 1);
+        return scoreModifiers[index];
     }
 
 
@@ -69,41 +70,48 @@ public class EndingMaker : MonoBehaviour
     7: pardoned frog end
     */
     {
+        hawkHappiness = 50f;
+        choreScore ??= new Dictionary<string, int>();
+
         //Chores Should be normalised to be between 1 and 10 (-ve numbers being reserved for ending markers)
-        int rawTableScore = choreScore["tableLaying"];
+        // Missing chores default to 3 (-3 modifier, middle of the negative modifiers)
+        int rawTableScore = choreScore.TryGetValue("tableLaying", out int t) ? t : 3;
         int tableTaskScore = calcTaskScoreModifier(rawTableScore);
 
-        int rawInviteScore = choreScore["inviteSorting"];
+        int rawInviteScore = choreScore.TryGetValue("inviteSorting", out int i) ? i : 3;
         int inviteTaskScore = calcTaskScoreModifier(rawInviteScore);
 
-        int rawPortraitScore = choreScore["portraitPuzzle"];
+        int rawPortraitScore = choreScore.TryGetValue("portraitPuzzle", out int p) ? p : 3;
         int portraitTaskScore = calcTaskScoreModifier(rawPortraitScore);
 
-        int rawChoppingScore = choreScore["choppingGame"];
+        int rawChoppingScore = choreScore.TryGetValue("choppingGame", out int c) ? c : 3;
         int choppingTaskScore = calcTaskScoreModifier(rawChoppingScore);
 
         TaskItem chopping = new TaskItem { taskName = "we fucked up", state =TaskState.Cross};
 
-        foreach(TaskItem task in tasks)
+        if (tasks != null)
         {
+            foreach(TaskItem task in tasks)
+            {
 
-            if (task.taskName == "Dining table ready for the royal banquet.")
-            {
-                UpdateHawkHappiness(hawkHappiness, tableTaskScore, task.state);
-                TaskItem table = task;
-            }else if (task.taskName == "Food prepped in the kitchen")
-            {
-                UpdateHawkHappiness(hawkHappiness, choppingTaskScore, task.state);
-                chopping = task;
-            }else if (task.taskName == "Guest list sorted correctly")
-            {
-                UpdateHawkHappiness(hawkHappiness, inviteTaskScore, task.state);
-                TaskItem invite = task;
-            }
-            else
-            {
-                UpdateHawkHappiness(hawkHappiness, portraitTaskScore, task.state);
-                TaskItem portrait = task;
+                if (task.taskName == "Dining table ready for the royal banquet.")
+                {
+                    hawkHappiness = UpdateHawkHappiness(hawkHappiness, tableTaskScore, task.state);
+                    TaskItem table = task;
+                }else if (task.taskName == "Food prepped in the kitchen")
+                {
+                    hawkHappiness = UpdateHawkHappiness(hawkHappiness, choppingTaskScore, task.state);
+                    chopping = task;
+                }else if (task.taskName == "Guest list sorted correctly")
+                {
+                    hawkHappiness = UpdateHawkHappiness(hawkHappiness, inviteTaskScore, task.state);
+                    TaskItem invite = task;
+                }
+                else
+                {
+                    hawkHappiness = UpdateHawkHappiness(hawkHappiness, portraitTaskScore, task.state);
+                    TaskItem portrait = task;
+                }
             }
         }
 

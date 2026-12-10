@@ -82,8 +82,15 @@ public class FrogClipboard : MonoBehaviour
     public void SendClipboardToGameManager()
     {
         if (!CanSendClipboard()) return;
-        gameManager.RecieveClipboardTasks(new List<TaskItem>(taskList));
-        clipPanel.SetActive(false);
+
+        GameManager targetManager = gameManager != null ? gameManager : GameManager.Instance;
+        if (targetManager == null) return;
+
+        targetManager.RecieveClipboardTasks(new List<TaskItem>(taskList));
+        if (clipPanel != null)
+        {
+            clipPanel.SetActive(false);
+        }
     }
     public IEnumerator SendClipboardRoutine()
     {

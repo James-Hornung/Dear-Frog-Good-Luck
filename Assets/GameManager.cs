@@ -17,11 +17,13 @@ public class GameManager : MonoBehaviour
     [SerializeField] string worldSceneName = "Main World";
     [SerializeField] public bool frog = false;
     [SerializeField] private GameObject clipboardPanel;
+    [SerializeField] private GameObject timerUI;
     public List<TaskItem> tasks = new List<TaskItem>();
     public float remainingTime;
     private bool isTimerRunning = false;
 
-
+    [SerializeField] private WorldPlayerController playerController;
+    private bool lastAppliedFrogState;
     // UI hooks
     public event Action<float> OnTimeChanged;
     public event Action OnTimeExpired;
@@ -62,6 +64,7 @@ public class GameManager : MonoBehaviour
         remainingTime = startingTime;
 
         this.endingMaker = new EndingMaker();
+        this.choreScores = new Dictionary<string, int>();
 
         this.choresVisited = new List<string>();
         this.currentScene = this.worldSceneName;
@@ -73,10 +76,46 @@ public class GameManager : MonoBehaviour
 
         this.choppingScoreSum = 0;
         this.vegetableCount = 0;
+
+        SyncPlayerSpriteSet(force: true);
+    }
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        OnTimeExpired += HandleTimeExpired;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        OnTimeExpired -= HandleTimeExpired;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        SyncPlayerSpriteSet(force: true);
+    }
+
+    private void HandleTimeExpired()
+    {
+        if (timerUI != null)
+        {
+            timerUI.SetActive(false);
+        }
+
+        if (clipboardPanel != null)
+        {
+            clipboardPanel.SetActive(true);
+        }
+
+        SetFrog(!frog);
     }
 
     public void Update()
     {
+        SyncPlayerSpriteSet(force: false);
+
         if (!isTimerRunning || remainingTime <= 0f)
         {
             return;
@@ -91,6 +130,33 @@ public class GameManager : MonoBehaviour
             isTimerRunning = false;
             OnTimeExpired?.Invoke();
         }
+    }
+
+    public void SetFrog(bool isFrog)
+    {
+        frog = isFrog;
+        SyncPlayerSpriteSet(force: true);
+    }
+
+    private void SyncPlayerSpriteSet(bool force)
+    {
+        if (playerController == null)
+        {
+            playerController = FindObjectOfType<WorldPlayerController>();
+        }
+
+        if (playerController == null)
+        {
+            return;
+        }
+
+        if (!force && frog == lastAppliedFrogState)
+        {
+            return;
+        }
+
+        lastAppliedFrogState = frog;
+        playerController.SetCharacterAnimationSet(!frog);
     }
 
     public bool choreVisited(string choreSceneName) {
@@ -227,37 +293,47 @@ public class GameManager : MonoBehaviour
 
     private void calculateScores() {
         this.choreScores = new Dictionary<string, int>();
+        this.pictureCoords ??= new Dictionary<string, Vector3>();
+        this.correctCoords ??= new Dictionary<string, Vector3>();
         int score;
-        
+
         //tablelaying
-        
+
         //memory
         int correct = (int) this.correctVsIncorrectInvitations.x;
         int incorrect = (int) this.correctVsIncorrectInvitations.y;
-        
-        float percentCorrect = correct / (correct + incorrect);
-        
-        score = (int) (percentCorrect * 100f);
-        
-        this.choreScores["inviteSorting"] = score;
+        int totalInvites = correct + incorrect;
+
+        if (totalInvites > 0)
+        {
+            float percentCorrect = (float) correct / totalInvites;
+            score = Mathf.Clamp(Mathf.RoundToInt(percentCorrect * 10f), 1, 10);
+            this.choreScores["inviteSorting"] = score;
+        }
 
         //sorting
-        if (this.correctCoords["Son"] == this.pictureCoords["Frog"]) {
+        if (this.correctCoords.TryGetValue("Son", out Vector3 sonCorrect) &&
+            this.pictureCoords.TryGetValue("Frog", out Vector3 frogCurrent) &&
+            sonCorrect == frogCurrent) {
             this.choreScores["portraitPuzzle"] = -1;
         } else {
             score = 0;
             foreach (string name in this.pictureCoords.Keys) {
-                if (this.pictureCoords[name] == this.correctCoords[name]) {
+                if (this.correctCoords.TryGetValue(name, out Vector3 targetCoord) &&
+                    this.pictureCoords[name] == targetCoord) {
                     score++;
                 }
             }
-            this.choreScores["portraitPuzzle"] = score;
+            this.choreScores["portraitPuzzle"] = Mathf.Clamp(score, 1, 10);
         }
 
         //choppingGame
-        float meanChoppingScore = this.choppingScoreSum / this.vegetableCount;
-        score = (int) (meanChoppingScore * 100f);
-        this.choreScores["choppingGame"] = score;
+        if (this.vegetableCount > 0)
+        {
+            float meanChoppingScore = (float) this.choppingScoreSum / this.vegetableCount;
+            score = Mathf.Clamp(Mathf.RoundToInt(meanChoppingScore), 1, 10);
+            this.choreScores["choppingGame"] = score;
+        }
     }
 
     //stats
@@ -276,7 +352,7 @@ public class GameManager : MonoBehaviour
             case 1: //Cutlery Laid
                 break;
             case 2: //Invitations Correct
-                stat = $"{this.correctVsIncorrectInvitations.x}/{this.correctVsIncorrectInvitations.x + this.correctVsIncorrectInvitations.y}"; 
+                stat = $"{this.correctVsIncorrectInvitations.x}/{this.correctVsIncorrectInvitations.x + this.correctVsIncorrectInvitations.y}";
                 break;
             case 3: //Average Slice Width
                 stat = $"{this.choppingScoreSum / this.vegetableCount}% of Vegtable Width";
@@ -324,7 +400,14 @@ public class GameManager : MonoBehaviour
     public void RecieveClipboardTasks(List<TaskItem> tasks)
     {
         this.tasks = tasks;
-        
+
+        if (this.endingMaker == null)
+        {
+            this.endingMaker = new EndingMaker();
+        }
+
+        calculateScores();
+
         int endingNumber = this.endingMaker.decideEnding(this.choreScores, this.tasks);
 
         switch (endingNumber) {
