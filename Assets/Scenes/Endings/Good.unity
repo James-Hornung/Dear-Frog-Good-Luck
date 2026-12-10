@@ -238,6 +238,22 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 0dc1f7e7e749aa748b8d73c61e7ce90d, type: 3}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -453
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -293
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
 --- !u!1 &29143099
@@ -3070,6 +3086,22 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 0dc1f7e7e749aa748b8d73c61e7ce90d, type: 3}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -453
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -293
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
 --- !u!1 &658782654 stripped
@@ -11193,6 +11225,22 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 0dc1f7e7e749aa748b8d73c61e7ce90d, type: 3}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -453
+      objectReference: {fileID: 0}
+    - target: {fileID: 2265362221939136867, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -293
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f03b2a9887243d640ae6fc419365424f, type: 3}
 --- !u!1 &1426372203 stripped
