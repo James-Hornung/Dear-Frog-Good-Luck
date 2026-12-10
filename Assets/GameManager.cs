@@ -53,7 +53,7 @@ public class GameManager : MonoBehaviour
     
 
     public bool frogDialogueHappend = false;
-    
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -448,7 +448,7 @@ public class GameManager : MonoBehaviour
                 break;
             case 2:
                 this.pukeEnding = true;
-                SceneManager.LoadScene("BadMouse-Puke");
+                SceneManager.LoadScene("BadMouse");
                 break;
             case 3:
                 SceneManager.LoadScene("Good-BadInvites");
@@ -463,7 +463,7 @@ public class GameManager : MonoBehaviour
                 SceneManager.LoadScene("BadFrog");
                 break;
             case 7:
-                SceneManager.LoadScene("GoodFrog-Pardoned");
+                SceneManager.LoadScene("BadFrog-Pardoned");
                 break;
         }
     }

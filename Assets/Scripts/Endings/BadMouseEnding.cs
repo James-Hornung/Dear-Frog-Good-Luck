@@ -88,7 +88,7 @@ public class BadMouseEnding : Ending
             case 5:
                 if (this.finalDialogue == null) {
                     if (this.gameManager.isPukeEnding()) {
-                        SceneManager.LoadScene("BadMouse-Puke");
+                        SceneManager.LoadScene("Bad Mouse-Puke");
                     } else {
                         SceneManager.LoadScene("Stats");
                     }
