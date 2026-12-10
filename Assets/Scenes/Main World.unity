@@ -3290,7 +3290,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 849665617}
   m_LocalRotation: {x: 0.1391247, y: -0.16580236, z: 0.7478862, w: 0.627551}
-  m_LocalPosition: {x: 1.06, y: 0.27, z: 2}
+  m_LocalPosition: {x: 1.06, y: 0.27, z: -5}
   m_LocalScale: {x: 0.3, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3906,7 +3906,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 952333771}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 9.940624}
+  m_LocalPosition: {x: 0, y: 0, z: -5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4265,7 +4265,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1067989619}
   m_LocalRotation: {x: 0.1391247, y: -0.16580236, z: 0.7478862, w: 0.627551}
-  m_LocalPosition: {x: -0.838, y: 0.58, z: 2}
+  m_LocalPosition: {x: -0.838, y: 0.58, z: -5}
   m_LocalScale: {x: 0.3, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4727,7 +4727,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1118069014}
   m_LocalRotation: {x: 0.17729695, y: -0.124144636, z: 0.55998033, w: 0.7997349}
-  m_LocalPosition: {x: 1.06, y: 0.75, z: 2}
+  m_LocalPosition: {x: 1.06, y: 0.75, z: -5}
   m_LocalScale: {x: 0.3, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5019,7 +5019,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1236459535}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.9710946, y: -1.24, z: -5}
+  m_LocalPosition: {x: -2.9710946, y: -1.24, z: -3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5079,7 +5079,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.49359322, y: 0.9875531}
+  m_Size: {x: 0.49359322, y: 2}
   m_EdgeRadius: 0
 --- !u!50 &1236459539
 Rigidbody2D:
@@ -5606,7 +5606,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1408297430}
   m_LocalRotation: {x: 0.20906459, y: -0.0560187, z: 0.25268406, w: 0.9430295}
-  m_LocalPosition: {x: -1.1, y: 0.58, z: 2}
+  m_LocalPosition: {x: -1.1, y: 0.58, z: -5}
   m_LocalScale: {x: 0.3, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
