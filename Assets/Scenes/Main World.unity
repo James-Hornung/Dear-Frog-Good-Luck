@@ -4022,6 +4022,7 @@ GameObject:
   - component: {fileID: 1083662899}
   - component: {fileID: 1083662898}
   - component: {fileID: 1083662901}
+  - component: {fileID: 1083662902}
   m_Layer: 3
   m_Name: Carrot Chopping
   m_TagString: Untagged
@@ -4112,6 +4113,21 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 3.966609, y: 2.99996}
   m_EdgeRadius: 0
+--- !u!114 &1083662902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083662897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07936dbffb2cb234cb2948a54269df5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  beforeSprite: {fileID: 21300000, guid: b5560730f4d0f4a4faa32e5e54991880, type: 3}
+  afterSprite: {fileID: 21300000, guid: 2fda047e15196e34b9547fa4e960cfb9, type: 3}
+  table: {fileID: 1666792135}
 --- !u!1 &1084148700
 GameObject:
   m_ObjectHideFlags: 0
