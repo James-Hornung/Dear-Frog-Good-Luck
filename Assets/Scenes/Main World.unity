@@ -2524,7 +2524,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.x
-      value: 1.6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.x
@@ -2532,7 +2532,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.y
-      value: -0.15
+      value: 0.23
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
@@ -2992,19 +2992,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.x
-      value: 1.2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.y
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.x
-      value: -0.12
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.y
-      value: -1.15
+      value: 0.23
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
@@ -3110,32 +3110,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2047528177515347124, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
   m_PrefabInstance: {fileID: 904375885}
   m_PrefabAsset: {fileID: 0}
---- !u!61 &904375888
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 904375887}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0.9, y: -0.09}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 0.75}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 1, y: 0.88}
-  m_EdgeRadius: 0
 --- !u!66 &904375889
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -3188,7 +3162,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.x
-      value: 1.5095577
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.y
@@ -3196,11 +3170,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.x
-      value: 0.25
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.y
-      value: -0.15
+      value: 0.23
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
@@ -3306,7 +3280,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.x
-      value: 1.5095582
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.y
@@ -3314,11 +3288,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.x
-      value: -0.25
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.y
-      value: -0.15
+      value: 0.23
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
@@ -3428,11 +3402,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.x
-      value: 1.6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.y
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.x
@@ -3440,7 +3414,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.y
-      value: -1.15
+      value: 0.23
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
@@ -3634,19 +3608,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.x
-      value: 1.2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.y
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.x
-      value: -0.12
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.y
-      value: -1.15
+      value: 0.23
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
@@ -3752,32 +3726,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2047528177515347124, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
   m_PrefabInstance: {fileID: 995502599}
   m_PrefabAsset: {fileID: 0}
---- !u!61 &995502602
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 995502601}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.9, y: -0.09}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 0.75}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 1, y: 0.88}
-  m_EdgeRadius: 0
 --- !u!66 &995502603
 CompositeCollider2D:
   m_ObjectHideFlags: 0
@@ -5050,7 +4998,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.x
-      value: 1.6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.x
@@ -5058,7 +5006,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.y
-      value: -0.15
+      value: 0.23
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
@@ -5567,7 +5515,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.x
-      value: 1.6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.x
@@ -5575,7 +5523,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.y
-      value: -0.15
+      value: 0.23
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
@@ -5838,11 +5786,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.x
-      value: 1.6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.y
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.x
@@ -5850,7 +5798,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.y
-      value: -1.15
+      value: 0.23
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
@@ -7543,11 +7491,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.x
-      value: 1.6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.y
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.x
@@ -7555,7 +7503,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.y
-      value: -1.15
+      value: 0.23
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
@@ -7665,7 +7613,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.x
-      value: 1.6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.x
@@ -7673,7 +7621,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.y
-      value: -0.15
+      value: 0.23
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
@@ -7783,11 +7731,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.x
-      value: 1.6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Size.y
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.x
@@ -7795,7 +7743,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_Offset.y
-      value: -1.15
+      value: 0.23
       objectReference: {fileID: 0}
     - target: {fileID: -651644291921857859, guid: 9e7231338cee0df469339f23dac92ee9, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x

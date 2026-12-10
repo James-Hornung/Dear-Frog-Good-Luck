@@ -112,6 +112,8 @@ public class GameManager : MonoBehaviour
 
     //tablelaying game
     private bool allPlatesPlaced() {
+        if (this.placematStates.Values.Count == 0) return false;
+
         foreach(int state in this.placematStates.Values) {
             if ((state & 16) == 0) {
                 return false;
@@ -121,7 +123,7 @@ public class GameManager : MonoBehaviour
     }
 
     public int getPlacematState(int placematID) {
-        if (this.allPlatesPlaced()) {
+        if (this.frog && this.allPlatesPlaced()) {
             return 127;
         }
         if (this.placematStates.ContainsKey(placematID)) {
