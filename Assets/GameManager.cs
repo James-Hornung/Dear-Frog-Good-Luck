@@ -45,6 +45,7 @@ public class GameManager : MonoBehaviour
 
     //game scores
     private Dictionary<string, int> choreScores;
+    private bool pukeEnding = false;
 
     private void Awake()
     {
@@ -241,6 +242,32 @@ public class GameManager : MonoBehaviour
         this.choreScores["choppingGame"] = score;
     }
 
+    //stats
+    public string getStat(int n) {
+        string stat = "";
+        switch (n) {
+            case 0: //Portraits Correct
+                int correct = 0;
+                foreach (string name in this.pictureCoords.Keys) {
+                    if (this.pictureCoords[name] == this.correctCoords[name]) {
+                        correct++;
+                    }
+                }
+                stat = $"{correct}/{this.pictureCoords.Keys.Count}";
+                break;
+            case 1: //Cutlery Laid
+                break;
+            case 2: //Invitations Correct
+                stat = $"{this.correctVsIncorrectInvitations.x}/{this.correctVsIncorrectInvitations.x + this.correctVsIncorrectInvitations.y}"; 
+                break;
+            case 3: //Average Slice Width
+                stat = $"{this.choppingScoreSum / this.vegetableCount}% of Vegtable Width";
+                break;
+        }
+
+        return stat;
+    }
+
     // ===== end =====
 
     public void SetTimerSpeed(float multiplier)
@@ -280,6 +307,10 @@ public class GameManager : MonoBehaviour
     {
         this.tasks = tasks;
         // trigger ending here.
+    }
+
+    public bool isPukeEnding() {
+        return pukeEnding;
     }
 
     public bool isFrog() {

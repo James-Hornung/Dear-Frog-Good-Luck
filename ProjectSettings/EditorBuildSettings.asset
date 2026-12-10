@@ -20,5 +20,26 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Chopping Game.unity
     guid: 8f19e1a8bb061124fae51c3118d2a573
+  - enabled: 1
+    path: Assets/Scenes/Endings/Bad Mouse-Puke.unity
+    guid: 851af0787cd360b49bedec8bcea4c073
+  - enabled: 1
+    path: Assets/Scenes/Endings/BadMouse.unity
+    guid: 504fdcb4afcc63d4aba8327920755c39
+  - enabled: 1
+    path: Assets/Scenes/Endings/BadFrog-Pardon.unity
+    guid: 287a20faef2fa92499d3f8aacf4b79c3
+  - enabled: 1
+    path: Assets/Scenes/Endings/BadFrog.unity
+    guid: 3dc4a19ed0851d244af107569040cf4e
+  - enabled: 1
+    path: Assets/Scenes/Endings/Good-BadInvites.unity
+    guid: df77be2d0218b5f46af532b4e48b2c7a
+  - enabled: 1
+    path: Assets/Scenes/Endings/Good.unity
+    guid: 539aff186547eaf42bda007b3f3c7dec
+  - enabled: 1
+    path: Assets/Scenes/Endings/Stats.unity
+    guid: e0595b9c8f47fe141a6d220af23e2faa
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: e4e4431ddeff38d4dbf1deb1836d79c4, type: 2}

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BadFrogEnding : Ending
 {
@@ -84,6 +85,9 @@ public class BadFrogEnding : Ending
                 break;
             
             case 5:
+                if(this.finalDialogue == null) {
+                    SceneManager.LoadScene("Stats");
+                }
                 break;
         }
     }

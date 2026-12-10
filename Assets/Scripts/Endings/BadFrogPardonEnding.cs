@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BadFrogPardonEnding : Ending
 {
@@ -138,7 +139,9 @@ public class BadFrogPardonEnding : Ending
             
             case 8:
                 if(!this.enoughTimeElapsed(0f)) break;
-
+                if(this.finalDialogue == null) {
+                    SceneManager.LoadScene("Stats");
+                }
                 break;
         }
     }

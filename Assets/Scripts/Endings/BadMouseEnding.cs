@@ -90,7 +90,7 @@ public class BadMouseEnding : Ending
                     if (this.gameManager.isPukeEnding()) {
                         SceneManager.LoadScene("BadMouse-Puke");
                     } else {
-                        //stats
+                        SceneManager.LoadScene("Stats");
                     }
                 }
                 break;
