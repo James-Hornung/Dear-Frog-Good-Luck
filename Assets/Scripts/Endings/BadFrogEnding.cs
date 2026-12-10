@@ -1,12 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BadFrogEnding : Ending
 {
     [SerializeField] GameObject finalDialogueOfFirstInteraction;
     [SerializeField] GameObject secondDialogue;
     //[SerializeField] GameObject Frog;
+
+    private GameManager gameManager;
 
     private Rigidbody2D rb2D;
 
@@ -82,6 +85,9 @@ public class BadFrogEnding : Ending
                 break;
             
             case 5:
+                if(this.finalDialogue == null) {
+                    SceneManager.LoadScene("Stats");
+                }
                 break;
         }
     }

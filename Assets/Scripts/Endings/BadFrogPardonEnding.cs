@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BadFrogPardonEnding : Ending
 {
@@ -9,6 +10,8 @@ public class BadFrogPardonEnding : Ending
     [SerializeField] GameObject endOfThinkingDialogue;
     [SerializeField] GameObject secondDialogue;
     [SerializeField] Rigidbody2D cameraRB2D;
+
+    private GameManager gameManager;
 
     private Rigidbody2D rb2D;
 
@@ -136,7 +139,9 @@ public class BadFrogPardonEnding : Ending
             
             case 8:
                 if(!this.enoughTimeElapsed(0f)) break;
-
+                if(this.finalDialogue == null) {
+                    SceneManager.LoadScene("Stats");
+                }
                 break;
         }
     }
