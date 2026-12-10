@@ -31,16 +31,6 @@ public class EndingMaker : MonoBehaviour
     }
 
     private float UpdateHawkHappiness(float currentHappiness, int taskScore, TaskState taskState)
-    /*
-    Returns an int representing the relevant ending. The mappings for which are as follows:
-    1: bad mouse end
-    2: bad mouse end, mouse survives due to food poisoning
-    3: good ending, dinner party goes well, wrong invites sent
-    4: good ending, dinner party goes well, right invites sent
-    5: good ennding, dinner party goes poorly
-    6: bad frog end
-    7: pardoned frog end
-    */
     {
 
         if (taskScore == 0)
@@ -68,6 +58,16 @@ public class EndingMaker : MonoBehaviour
         return Mathf.MoveTowards(currentHappiness, target, delta);
     }
     public int decideEnding(Dictionary<string, int> choreScore, List<TaskItem> tasks )
+    /*
+    Returns an int representing the relevant ending. The mappings for which are as follows:
+    1: bad mouse end
+    2: bad mouse end, mouse survives due to food poisoning
+    3: good ending, dinner party goes well, wrong invites sent
+    4: good ending, dinner party goes well, right invites sent
+    5: good ennding, dinner party goes poorly
+    6: bad frog end
+    7: pardoned frog end
+    */
     {
         //Chores Should be normalised to be between 1 and 10 (-ve numbers being reserved for ending markers)
         int rawTableScore = choreScore["tableLaying"];
