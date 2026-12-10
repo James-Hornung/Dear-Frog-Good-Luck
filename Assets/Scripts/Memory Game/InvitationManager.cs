@@ -21,6 +21,11 @@ public class InvitationManager : MonoBehaviour
     [Header("Dialogue")]
     [SerializeField] private GameObject finalTutorialDialogue; // becomes null when dialogue is done
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip sortSound;
+    [SerializeField] private AudioClip flipSound;
+    [SerializeField] private AudioSource audioSource;
+
     private int correct = 0;
     private int incorrect = 0;
     private int notSorted = 0;
@@ -213,8 +218,8 @@ public class InvitationManager : MonoBehaviour
             {
                 invitation.GetComponent<Invitation>().toggleVisible();
                 invitation.GetComponent<DragAndDrop>().dragable = isFlippedToHidden;
-
             }
+            this.audioSource.PlayOneShot(this.flipSound);
         }
 
 
@@ -271,6 +276,7 @@ public class InvitationManager : MonoBehaviour
             }
             invitationObject.SetActive(false);
             notSorted--;
+            this.audioSource.PlayOneShot(this.sortSound);
 
         }
         Debug.Log($"Correct: {correct}, Incorrect: {incorrect}, Not Sorted: {notSorted}");

@@ -8,6 +8,7 @@ public class KnifeController : MonoBehaviour
     [SerializeField] private GameObject tutorialDialogue;
     [SerializeField] private GameObject finalTutorialDialogue; // will become null when dialogue is done
     [SerializeField] private List<GameObject> vegetables;
+    [SerializeField] private AudioClip chopSound;
 
     private GameObject currentVegetable;
     private int vegetableIndex;
@@ -27,7 +28,8 @@ public class KnifeController : MonoBehaviour
     private GameManager gameManager;
 
     private Transform myTransform;
-
+    private AudioSource audioSource;
+    
     private float lastCutX;
 
     private bool tutorialDialogueDone = false;
@@ -36,6 +38,7 @@ public class KnifeController : MonoBehaviour
     {
         this.gameManager = FindObjectOfType<GameManager>();
         this.myTransform = this.GetComponent<Transform>();
+        this.audioSource = this.GetComponent<AudioSource>();
     }
 
     // Start is called before the first frame update
@@ -68,6 +71,9 @@ public class KnifeController : MonoBehaviour
                 float cutPos = Mathf.InverseLerp(this.currentMinX, this.currentMaxX, clickPosition.x);
                 this.currentVegetable.SendMessage("cutAt", cutPos);
                 this.lastCutX = clickPosition.x;
+
+                this.audioSource.pitch = Random.Range(0.9f, 1.1f);
+                this.audioSource.PlayOneShot(this.chopSound);
 
                 if (this.currentMaxX - this.lastCutX < KnifeController.endOfVegetableMargin) {
                     this.nextVegetable();

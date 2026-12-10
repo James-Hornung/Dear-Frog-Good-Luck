@@ -16,12 +16,15 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference move;
     [SerializeField] private GameObject tutorialDialogue;
     [SerializeField] private GameObject finalTutorialDialogue;
+    [SerializeField] private AudioClip pickupSound;
+    [SerializeField] private AudioClip putDownSound;
     [SerializeField] private List<PrefabNamePair> objectPrefabs;
     private Dictionary<Objects, GameObject> objectPrefabsDict;
 
     private GameManager gameManager;
 
     private Rigidbody2D rBody;
+    private AudioSource audioSource;
     
     private Objects? currentlyHolding;
     private Transform child;
@@ -39,6 +42,7 @@ public class PlayerController : MonoBehaviour
         this.gameManager = FindObjectOfType<GameManager>();
 
         this.rBody = this.GetComponent<Rigidbody2D>();
+        this.audioSource = this.GetComponent<AudioSource>();
 
         this.tutorialDialogueDone = false;
 
@@ -96,12 +100,14 @@ public class PlayerController : MonoBehaviour
         this.child.parent = this.GetComponent<Transform>();
         this.child.localPosition = new Vector3(0f, PlayerController.objectOffset, 0f);
         this.currentlyHolding = objectName;
+        this.audioSource.PlayOneShot(this.pickupSound);
     }
 
     public void placementRequestResponse(bool accepted) {
         if (accepted) {
             this.currentlyHolding = null;
             Destroy(this.child.gameObject);
+            this.audioSource.PlayOneShot(this.putDownSound);
         }
         this.tryingToPlace = false;
     }
