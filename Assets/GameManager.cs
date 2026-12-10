@@ -95,14 +95,16 @@ public class GameManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         SyncPlayerSpriteSet(force: true);
+
+        if (remainingTime <= 0f)
+        {
+            HideSceneTimerObjects();
+        }
     }
 
     private void HandleTimeExpired()
     {
-        if (timerUI != null)
-        {
-            timerUI.SetActive(false);
-        }
+        HideSceneTimerObjects();
 
         if (clipboardPanel != null)
         {
@@ -110,6 +112,30 @@ public class GameManager : MonoBehaviour
         }
 
         SetFrog(!frog);
+
+        if (!string.IsNullOrEmpty(this.currentScene) && this.currentScene != this.worldSceneName)
+        {
+            ExitChoreToWorld();
+        }
+    }
+
+    private void HideSceneTimerObjects()
+    {
+        if (timerUI != null)
+        {
+            timerUI.SetActive(false);
+        }
+
+        GameObject[] allObjects = FindObjectsOfType<GameObject>(true);
+        foreach (GameObject obj in allObjects)
+        {
+            if (obj == null || obj == gameObject) continue;
+
+            if (obj.name.IndexOf("Timer", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                obj.SetActive(false);
+            }
+        }
     }
 
     public void Update()
@@ -431,7 +457,7 @@ public class GameManager : MonoBehaviour
                 SceneManager.LoadScene("Good-BadInvites");
                 break;
             case 6:
-                SceneManager.LoadScene("BagFrog");
+                SceneManager.LoadScene("BadFrog");
                 break;
             case 7:
                 SceneManager.LoadScene("GoodFrog-Pardoned");
