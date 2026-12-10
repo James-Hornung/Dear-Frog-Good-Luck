@@ -2565,6 +2565,7 @@ GameObject:
   m_Component:
   - component: {fileID: 683228569}
   - component: {fileID: 683228570}
+  - component: {fileID: 683228571}
   m_Layer: 0
   m_Name: Character sprite
   m_TagString: Untagged
@@ -2581,7 +2582,7 @@ Transform:
   m_GameObject: {fileID: 683228568}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 1}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1236459536}
@@ -2639,6 +2640,27 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!95 &683228571
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 683228568}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: aecdbae93b416114998f513c6d14b926, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &710030452
 GameObject:
   m_ObjectHideFlags: 0
@@ -3733,6 +3755,10 @@ MonoBehaviour:
   moveAction: {fileID: -2375317753736971271, guid: c23ab8c78dc9de44f8d80af85f309cb7, type: 3}
   moveSpeed: 3
   acceleration: 20
+  animator: {fileID: 683228571}
+  frogAnimatorController: {fileID: 9100000, guid: aecdbae93b416114998f513c6d14b926, type: 2}
+  mouseAnimatorController: {fileID: 9100000, guid: aecdbae93b416114998f513c6d14b926, type: 2}
+  moveThreshold: 0.01
   interactAction: {fileID: -2592354917698522202, guid: c23ab8c78dc9de44f8d80af85f309cb7, type: 3}
   range: 1
   targetLayerMask:

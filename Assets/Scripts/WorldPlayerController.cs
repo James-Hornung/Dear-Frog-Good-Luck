@@ -11,6 +11,12 @@ public class WorldPlayerController : MonoBehaviour
     [SerializeField] public float moveSpeed = 5f;
     [SerializeField] public float acceleration = 20f;
 
+    [Header("Animation Variables")]
+    [SerializeField] private Animator animator;
+    [SerializeField] private RuntimeAnimatorController frogAnimatorController;
+    [SerializeField] private RuntimeAnimatorController mouseAnimatorController;
+    [SerializeField] private float moveThreshold = 0.01f;
+
     [Header("Player Interaction Variables")]
     [SerializeField] private InputActionReference interactAction;
     [SerializeField] private float range = 1f;
@@ -22,10 +28,24 @@ public class WorldPlayerController : MonoBehaviour
     private IInteractable _currentInteractable;
     private Rigidbody2D rb;
     private Vector2 moveInput;
+    private Vector2 lastMoveDirection = Vector2.down;
+    private bool isUsingMouseAnimations;
+
+    private static readonly int MoveXHash = Animator.StringToHash("MoveX");
+    private static readonly int MoveYHash = Animator.StringToHash("MoveY");
+    private static readonly int IsMovingHash = Animator.StringToHash("IsMoving");
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
+        if (animator != null && frogAnimatorController != null && animator.runtimeAnimatorController == null)
+        {
+            animator.runtimeAnimatorController = frogAnimatorController;
+        }
     }
 
     private void OnEnable()
@@ -51,6 +71,8 @@ public class WorldPlayerController : MonoBehaviour
         moveInput = (moveAction != null && moveAction.action != null)
             ? moveAction.action.ReadValue<Vector2>()
             : Vector2.zero;
+
+        UpdateAnimatorParameters();
 
         _currentInteractable = ScanForInteract();
 
@@ -80,6 +102,44 @@ public class WorldPlayerController : MonoBehaviour
             acceleration * Time.fixedDeltaTime
         );
     }
+
+    private void UpdateAnimatorParameters()
+    {
+        if (animator == null || animator.runtimeAnimatorController == null)
+            return;
+
+        bool isMoving = moveInput.sqrMagnitude > moveThreshold * moveThreshold;
+
+        if (isMoving)
+        {
+            lastMoveDirection = moveInput.normalized;
+        }
+
+        animator.SetBool(IsMovingHash, isMoving);
+        animator.SetFloat(MoveXHash, lastMoveDirection.x);
+        animator.SetFloat(MoveYHash, lastMoveDirection.y);
+    }
+
+    public void SetCharacterAnimationSet(bool useMouseSet)
+    {
+        if (animator == null)
+            return;
+
+        isUsingMouseAnimations = useMouseSet;
+        RuntimeAnimatorController targetController = useMouseSet
+            ? mouseAnimatorController
+            : frogAnimatorController;
+
+        if (targetController != null && animator.runtimeAnimatorController != targetController)
+        {
+            animator.runtimeAnimatorController = targetController;
+            animator.SetBool(IsMovingHash, moveInput.sqrMagnitude > moveThreshold * moveThreshold);
+            animator.SetFloat(MoveXHash, lastMoveDirection.x);
+            animator.SetFloat(MoveYHash, lastMoveDirection.y);
+        }
+    }
+
+    public bool IsUsingMouseAnimations => isUsingMouseAnimations;
 
     private IInteractable ScanForInteract()
     {
