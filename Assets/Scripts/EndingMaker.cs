@@ -11,7 +11,7 @@ public class EndingMaker : MonoBehaviour
     private float centerTarget = 50f;
     private float baseScore = 10f;
 
-    public int calcTaskScoreModifier(int score)
+    private int calcTaskScoreModifier(int score)
     {
         int[] scoreModifiers = {-5, -4, -3, -2, -1, 1, 2, 3, 4, 5};
         return scoreModifiers[score-1];
@@ -19,7 +19,7 @@ public class EndingMaker : MonoBehaviour
 
 
 
-    public int getEndingBandFromScore(float hawkHappiness)
+    private int getEndingBandFromScore(float hawkHappiness)
     {
         float lowerThird = 100f/3;
         float middleThird = 2*lowerThird;

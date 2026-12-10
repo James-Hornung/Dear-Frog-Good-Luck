@@ -7,6 +7,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
+    private EndingMaker endingMaker;
+
     [Header("Time Till Hawk")]
     [SerializeField] private float startingTime = 180f;
     [SerializeField] private float defaultTimerSpeed = 1f;
@@ -58,6 +60,8 @@ public class GameManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
         remainingTime = startingTime;
+
+        this.endingMaker = new EndingMaker();
 
         this.choresVisited = new List<string>();
         this.currentScene = this.worldSceneName;
@@ -320,7 +324,33 @@ public class GameManager : MonoBehaviour
     public void RecieveClipboardTasks(List<TaskItem> tasks)
     {
         this.tasks = tasks;
-        // trigger ending here.
+        
+        int endingNumber = this.endingMaker.decideEnding(this.choreScores, this.tasks);
+
+        switch (endingNumber) {
+            case 1:
+                SceneManager.LoadScene("BadMouse");
+                break;
+            case 2:
+                this.pukeEnding = true;
+                SceneManager.LoadScene("BadMouse-Puke");
+                break;
+            case 3:
+                SceneManager.LoadScene("Good");
+                break;
+            case 4:
+                SceneManager.LoadScene("Good");
+                break;
+            case 5:
+                SceneManager.LoadScene("Good-BadInvites");
+                break;
+            case 6:
+                SceneManager.LoadScene("BagFrog");
+                break;
+            case 7:
+                SceneManager.LoadScene("GoodFro-Pardoned");
+                break;
+        }
     }
 
     public bool isPukeEnding() {
