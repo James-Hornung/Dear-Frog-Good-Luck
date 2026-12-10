@@ -10,6 +10,8 @@ public class WorldPlayerController : MonoBehaviour
     [SerializeField] private InputActionReference moveAction;
     [SerializeField] public float moveSpeed = 5f;
     [SerializeField] public float acceleration = 20f;
+    [SerializeField] private GameObject firstDialogue;
+    [SerializeField] private GameObject lastDialogue;
 
     [Header("Animation Variables")]
     [SerializeField] private Animator animator;
@@ -25,6 +27,8 @@ public class WorldPlayerController : MonoBehaviour
     [Header("Interact UI")]
     [SerializeField] private TMP_Text interactionText;
 
+    private GameManager gameManager;
+
     private IInteractable _currentInteractable;
     private Rigidbody2D rb;
     private Vector2 moveInput;
@@ -37,6 +41,8 @@ public class WorldPlayerController : MonoBehaviour
 
     private void Awake()
     {
+        gameManager = FindObjectOfType<GameManager>();
+
         rb = GetComponent<Rigidbody2D>();
 
         if (animator == null)
@@ -45,6 +51,14 @@ public class WorldPlayerController : MonoBehaviour
         if (animator != null && frogAnimatorController != null && animator.runtimeAnimatorController == null)
         {
             animator.runtimeAnimatorController = frogAnimatorController;
+        }
+    }
+
+    void Start()
+    {
+        if (this.gameManager.choreVisited("Main World")) {
+            Destroy(this.firstDialogue);
+            Destroy(this.lastDialogue);
         }
     }
 
@@ -68,6 +82,7 @@ public class WorldPlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (this.lastDialogue != null) return;
         moveInput = (moveAction != null && moveAction.action != null)
             ? moveAction.action.ReadValue<Vector2>()
             : Vector2.zero;
@@ -95,6 +110,7 @@ public class WorldPlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (this.lastDialogue != null) return;
         Vector2 targetVelocity = moveInput * moveSpeed;
         rb.velocity = Vector2.MoveTowards(
             rb.velocity,
