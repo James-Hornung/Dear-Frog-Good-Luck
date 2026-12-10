@@ -83,6 +83,13 @@ public class BadMouseEnding : Ending
                 break;
             
             case 5:
+                if (this.finalDialogue == null) {
+                    if (this.gameManager.isPukeEnding()) {
+                        SceneManager.LoadScene("BadMouse-Puke");
+                    } else {
+                        //stats
+                    }
+                }
                 break;
         }
     }
