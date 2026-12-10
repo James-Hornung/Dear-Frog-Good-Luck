@@ -12,6 +12,8 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
     [SerializeField] private Sprite back;
     [SerializeField] private AudioClip swapSound;
     [SerializeField] private AudioClip flipSound;
+    [SerializeField] private GameObject startDialogue;
+    [SerializeField] private GameObject lastDialogue;
 
     private AudioSource audioSource;
 
@@ -47,6 +49,9 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
     void Start()
     {
         this.showFront();
+        if (this.gameManager.isFrog()) {
+            Destroy(this.startDialogue);
+        }
     }
 
     // Update is called once per frame
@@ -61,6 +66,7 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
     }
 
     public void OnClicked() {
+        if (this.lastDialogue != null || this.gameManager.isFrog()) return;
         if (firstSelected == null) {
             firstSelected = this;
             this.rectTrans.localScale = this.selectedScale;
@@ -83,6 +89,7 @@ public class PictureController : MonoBehaviour, IPointerClickHandler
     // On Right Click
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (this.lastDialogue != null || this.gameManager.isFrog()) return;
         if (eventData.button == PointerEventData.InputButton.Right)
         {
             if (currentlyShowingText != null) {

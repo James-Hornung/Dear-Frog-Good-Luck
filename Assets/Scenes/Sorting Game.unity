@@ -182,6 +182,8 @@ MonoBehaviour:
   back: {fileID: -690777076, guid: db23a6343fad8a34384520ed31289ca9, type: 3}
   swapSound: {fileID: 8300000, guid: 8f2a300ca2c3a014490ec06d0e31426a, type: 3}
   flipSound: {fileID: 8300000, guid: 446b1f6efebb52e40b3735e7207c4125, type: 3}
+  startDialogue: {fileID: 1206020851}
+  lastDialogue: {fileID: 1214882176}
 --- !u!114 &63911399
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -777,6 +779,8 @@ MonoBehaviour:
   back: {fileID: 1718317147, guid: db23a6343fad8a34384520ed31289ca9, type: 3}
   swapSound: {fileID: 8300000, guid: 8f2a300ca2c3a014490ec06d0e31426a, type: 3}
   flipSound: {fileID: 8300000, guid: 446b1f6efebb52e40b3735e7207c4125, type: 3}
+  startDialogue: {fileID: 1206020851}
+  lastDialogue: {fileID: 1214882176}
 --- !u!114 &328681694
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1380,6 +1384,8 @@ MonoBehaviour:
   back: {fileID: 819883030, guid: db23a6343fad8a34384520ed31289ca9, type: 3}
   swapSound: {fileID: 8300000, guid: 8f2a300ca2c3a014490ec06d0e31426a, type: 3}
   flipSound: {fileID: 8300000, guid: 446b1f6efebb52e40b3735e7207c4125, type: 3}
+  startDialogue: {fileID: 1206020851}
+  lastDialogue: {fileID: 1214882176}
 --- !u!114 &582365724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1705,6 +1711,8 @@ MonoBehaviour:
   back: {fileID: 1862012918, guid: db23a6343fad8a34384520ed31289ca9, type: 3}
   swapSound: {fileID: 8300000, guid: 8f2a300ca2c3a014490ec06d0e31426a, type: 3}
   flipSound: {fileID: 8300000, guid: 446b1f6efebb52e40b3735e7207c4125, type: 3}
+  startDialogue: {fileID: 1206020851}
+  lastDialogue: {fileID: 1214882176}
 --- !u!114 &606979478
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2048,6 +2056,8 @@ MonoBehaviour:
   back: {fileID: -264550406, guid: db23a6343fad8a34384520ed31289ca9, type: 3}
   swapSound: {fileID: 8300000, guid: 8f2a300ca2c3a014490ec06d0e31426a, type: 3}
   flipSound: {fileID: 8300000, guid: 446b1f6efebb52e40b3735e7207c4125, type: 3}
+  startDialogue: {fileID: 1206020851}
+  lastDialogue: {fileID: 1214882176}
 --- !u!82 &777181624
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2380,6 +2390,8 @@ MonoBehaviour:
   back: {fileID: 1407711375, guid: db23a6343fad8a34384520ed31289ca9, type: 3}
   swapSound: {fileID: 8300000, guid: 8f2a300ca2c3a014490ec06d0e31426a, type: 3}
   flipSound: {fileID: 8300000, guid: 446b1f6efebb52e40b3735e7207c4125, type: 3}
+  startDialogue: {fileID: 1206020851}
+  lastDialogue: {fileID: 1214882176}
 --- !u!114 &855303775
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2921,6 +2933,8 @@ MonoBehaviour:
   back: {fileID: -768169399, guid: db23a6343fad8a34384520ed31289ca9, type: 3}
   swapSound: {fileID: 8300000, guid: 8f2a300ca2c3a014490ec06d0e31426a, type: 3}
   flipSound: {fileID: 8300000, guid: 446b1f6efebb52e40b3735e7207c4125, type: 3}
+  startDialogue: {fileID: 1206020851}
+  lastDialogue: {fileID: 1214882176}
 --- !u!114 &1005568430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4010,6 +4024,8 @@ MonoBehaviour:
   back: {fileID: 1768285628, guid: db23a6343fad8a34384520ed31289ca9, type: 3}
   swapSound: {fileID: 8300000, guid: 8f2a300ca2c3a014490ec06d0e31426a, type: 3}
   flipSound: {fileID: 8300000, guid: 446b1f6efebb52e40b3735e7207c4125, type: 3}
+  startDialogue: {fileID: 1206020851}
+  lastDialogue: {fileID: 1214882176}
 --- !u!114 &1358684732
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4479,6 +4495,8 @@ MonoBehaviour:
   back: {fileID: 1862012918, guid: db23a6343fad8a34384520ed31289ca9, type: 3}
   swapSound: {fileID: 8300000, guid: 8f2a300ca2c3a014490ec06d0e31426a, type: 3}
   flipSound: {fileID: 8300000, guid: 446b1f6efebb52e40b3735e7207c4125, type: 3}
+  startDialogue: {fileID: 1206020851}
+  lastDialogue: {fileID: 1214882176}
 --- !u!114 &1548621004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5305,6 +5323,8 @@ MonoBehaviour:
   back: {fileID: 2006685788, guid: db23a6343fad8a34384520ed31289ca9, type: 3}
   swapSound: {fileID: 8300000, guid: 8f2a300ca2c3a014490ec06d0e31426a, type: 3}
   flipSound: {fileID: 8300000, guid: 446b1f6efebb52e40b3735e7207c4125, type: 3}
+  startDialogue: {fileID: 1206020851}
+  lastDialogue: {fileID: 1214882176}
 --- !u!114 &1981416235
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5757,6 +5777,8 @@ MonoBehaviour:
   back: {fileID: 333470124, guid: db23a6343fad8a34384520ed31289ca9, type: 3}
   swapSound: {fileID: 8300000, guid: 8f2a300ca2c3a014490ec06d0e31426a, type: 3}
   flipSound: {fileID: 8300000, guid: 446b1f6efebb52e40b3735e7207c4125, type: 3}
+  startDialogue: {fileID: 1206020851}
+  lastDialogue: {fileID: 1214882176}
 --- !u!114 &2099791468
 MonoBehaviour:
   m_ObjectHideFlags: 0

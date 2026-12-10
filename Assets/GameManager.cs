@@ -50,7 +50,10 @@ public class GameManager : MonoBehaviour
     //game scores
     private Dictionary<string, int> choreScores;
     private bool pukeEnding = false;
+    
 
+    public bool frogDialogueHappend = false;
+    
     private void Awake()
     {
         if (Instance != null && Instance != this)
