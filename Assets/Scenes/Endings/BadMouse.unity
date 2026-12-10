@@ -350,8 +350,8 @@ GameObject:
   m_Component:
   - component: {fileID: 248716760}
   - component: {fileID: 248716759}
-  - component: {fileID: 248716761}
   - component: {fileID: 248716762}
+  - component: {fileID: 248716761}
   m_Layer: 0
   m_Name: King
   m_TagString: Untagged

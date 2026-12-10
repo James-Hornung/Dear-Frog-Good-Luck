@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BadEnding : Ending
+public class BadMouseEnding : Ending
 {
     [SerializeField] GameObject finalDialogueOfFirstInteraction;
     [SerializeField] GameObject secondDialogue;
