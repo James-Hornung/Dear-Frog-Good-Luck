@@ -40,7 +40,6 @@ public class BadMouseEnding : Ending
                 if (this.finalDialogueOfFirstInteraction == null) {
                     this.stage++;
                     this.timeOfStageTransition = Time.time;
-                    Debug.Log("Interaction ended, begninning walk");
                 }
                 break;
             
@@ -48,13 +47,11 @@ public class BadMouseEnding : Ending
                 if (!this.enoughTimeElapsed(1f)) break;
 
                 if (Vector2.Distance(this.rb2D.position, this.endOfWalk) > 0.05f) {
-                    Debug.Log("walking");
                     Vector2 dir = this.endOfWalk - this.rb2D.position;
                     this.rb2D.MovePosition(this.rb2D.position + (dir.normalized / this.timeToWalk) * Time.deltaTime);
                 } else {
                     this.stage++;
                     this.timeOfStageTransition = Time.time;
-                    Debug.Log("Walk ended");
                 }
                 break;
             
