@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using TMPro;
 
 public class StatsController : MonoBehaviour
@@ -30,5 +31,9 @@ public class StatsController : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public void mainMenu() {
+        SceneManager.LoadScene("Main Menu");
     }
 }
