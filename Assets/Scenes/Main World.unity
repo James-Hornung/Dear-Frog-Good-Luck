@@ -5701,6 +5701,7 @@ MonoBehaviour:
   worldSceneName: Main World
   frog: 0
   clipboardPanel: {fileID: 1624494902}
+  timerUI: {fileID: 1501405890}
   tasks: []
   remainingTime: 0
   playerController: {fileID: 0}
